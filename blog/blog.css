@@ -24,6 +24,7 @@ h1,h2,h3{font-family:var(--disp);font-weight:700;line-height:1;text-wrap:balance
 .page{position:relative;z-index:2;background:var(--bone)}
 .edge{position:absolute;left:0;right:0;bottom:calc(100% - 1px);overflow-x:clip;overflow-y:visible;height:0;pointer-events:none}
 .edge svg{position:absolute;bottom:0;left:50%;width:max(1440px,100vw);margin-left:calc(max(1440px,100vw)/-2);display:block}
+.edge::after{content:"";position:absolute;left:0;right:0;top:-2px;height:5px;background:var(--bone)}.post-cta-box .edge::after{background:var(--red)}.p-earthquake .post-cta-box .edge::after{background:var(--teal)}
 .read{max-width:800px;margin:auto;padding:clamp(34px,6vh,64px) var(--gut) clamp(150px,19vh,190px)}
 .read h2{font-size:clamp(40px,4.4vw,58px);color:var(--h);margin:1.05em 0 .28em}
 .read>h2:first-child{margin-top:0}
