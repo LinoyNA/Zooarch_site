@@ -1,7 +1,6 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<script>document.documentElement.classList.add('js');</script>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>ZooArchaeology for Kids | Archaeology Books for Children Ages 6–16</title>
@@ -11,11 +10,6 @@
 <meta name="robots" content="index, follow">
 <meta name="theme-color" content="#87361d">
 
-<!-- ============================================================
-     SEO: replace the domain below with your real site URL once
-     you know it (e.g. https://yourname.github.io or your domain).
-     Find & replace:  https://zooarchforkids.com
-     ============================================================ -->
 <link rel="canonical" href="https://zooarchforkids.com/">
 
 <!-- Open Graph -->
@@ -51,7 +45,7 @@
       "@id": "https://zooarchforkids.com/#author",
       "name": "Dr. Linoy Namdar",
       "jobTitle": "Zooarchaeologist",
-      "description": "Archaeologist specializing in Zooarchaeology; research fellow at Eötvös Loránd University (ELTE), Hungary.",
+      "description": "Archaeologist specializing in zooarchaeology. She studies human-animal relations in the Southern Levant and Europe in prehistoric periods.",
       "sameAs": [
         "https://www.instagram.com/dr.linoy_namdar_zooarch/",
         "https://www.linkedin.com/in/linoy-namdar-phd-230707166/",
@@ -127,465 +121,7 @@
 }
 </script>
 
-<link rel="stylesheet" href="scrollcraft.css">
-<style>
-@font-face{font-family:'Amatic SC';font-weight:700;font-display:swap;src:url(fonts/amatic-700.woff2) format('woff2')}
-@font-face{font-family:'Barlow';font-weight:400;font-display:swap;src:url(fonts/barlow-400.woff2) format('woff2')}
-@font-face{font-family:'Barlow';font-weight:500;font-display:swap;src:url(fonts/barlow-500.woff2) format('woff2')}
-@font-face{font-family:'Barlow';font-weight:600;font-display:swap;src:url(fonts/barlow-600.woff2) format('woff2')}
-@font-face{font-family:'Barlow';font-weight:700;font-display:swap;src:url(fonts/barlow-700.woff2) format('woff2')}
-
-/* brand tokens for the scroll engine (focus ring, selection, reveals) */
-:root{--sc-canvas:#fbf4f0;--sc-surface:#ffffff;--sc-ink:#3d2318;--sc-ink-soft:#87361d;--sc-accent:#87361d;--sc-accent-ink:#ffffff;--sc-font-display:'Amatic SC',cursive;--sc-font-text:'Barlow',system-ui,sans-serif}
-body{background:var(--sand);color:var(--ink);font-family:'Barlow',system-ui,sans-serif;line-height:1.6}
-/* full-screen video opener */
-#heroVideo{position:relative;width:100%;height:100svh;overflow:hidden;background:#000;z-index:1}
-#heroVideo .vposter{position:absolute;inset:0;z-index:0}#heroVideo .vposter img{width:100%;height:100%;object-fit:cover}#heroVideo .vframe{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:100vw;height:56.25vw;min-height:100svh;min-width:177.78svh;pointer-events:none}
-#heroVideo iframe{width:100%;height:100%;border:0;display:block}
-#heroVideo .vtap{position:absolute;inset:0;z-index:2;cursor:pointer;background:transparent}
-#heroVideo .vhint{position:absolute;z-index:3;left:50%;bottom:22px;transform:translateX(-50%);font-family:'Barlow',sans-serif;font-size:.72rem;letter-spacing:1.5px;text-transform:uppercase;color:rgba(255,255,255,.72);background:rgba(0,0,0,.28);padding:7px 14px;border-radius:999px;pointer-events:none;transition:opacity .4s ease}
-#heroVideo.is-muted .vhint-muted{display:inline}#heroVideo.is-muted .vhint-live{display:none}
-#heroVideo .vhint-muted{display:none}
-/* hide sticky brand bar while the video is on screen */
-header.nav{transition:opacity .4s ease,transform .4s ease}
-header.nav.nav--hidden{opacity:0;pointer-events:none;transform:translateY(-10px)}
-
-  :root{
-    --sand:#fbf4f0;
-    --sand-deep:#e4d3cd;
-    --ink:#3d2318;
-    --brown:#87361d;
-    --clay:#87361d;
-    --clay-deep:#6e2c17;
-    --olive:#7a8456;
-    --cream:#ffffff;
-    --line:#e3d2ca;
-    --shadow:rgba(80,40,20,.14);
-    --maxw:1120px;
-  }
-  *{box-sizing:border-box;margin:0;padding:0}
-  html{scroll-behavior:smooth}
-  body{
-    font-family:'Barlow',system-ui,sans-serif;
-    color:var(--ink);
-    background:var(--sand);
-    line-height:1.6;
-    -webkit-font-smoothing:antialiased;
-    overflow-x:hidden;
-  }
-  h1,h2,h3,.display{font-family:'Amatic SC',cursive;font-weight:700;line-height:1.05;letter-spacing:.5px}
-  img{max-width:100%;display:block}
-  a{color:var(--clay-deep);text-decoration:none}
-
-  /* ---------- Top bar ---------- */
-  header.nav{
-    position:sticky;top:0;z-index:50;
-    background:rgba(251,244,240,.92);
-    backdrop-filter:blur(8px);
-    border-bottom:1px solid var(--line);
-  }
-  .nav-inner{
-    max-width:var(--maxw);margin:0 auto;
-    display:flex;align-items:center;justify-content:space-between;
-    gap:16px;padding:14px 22px;
-  }
-  .brand{font-family:'Amatic SC',cursive;font-weight:700;font-size:1.9rem;color:var(--brown);letter-spacing:.5px;line-height:1}
-  .brand small{display:block;font-family:'Barlow',sans-serif;font-size:.74rem;font-weight:600;color:var(--clay);letter-spacing:.5px;margin-top:2px}
-  .nav-links{display:flex;gap:22px;flex-wrap:wrap}
-  .nav-links a{color:var(--brown);font-weight:700;font-size:.92rem}
-  .nav-links a:hover{color:var(--clay-deep)}
-  .nav-toggle{display:none;background:none;border:0;font-size:1.6rem;color:var(--brown);cursor:pointer}
-
-  /* ---------- Hero ---------- */
-  .hero{
-    max-width:var(--maxw);margin:0 auto;
-    padding:56px 22px 30px;
-    text-align:center;
-  }
-  .hero h1{
-    font-size:clamp(2.6rem,8vw,5.6rem);
-    color:var(--clay-deep);
-    letter-spacing:1px;
-  }
-  .hero .tag{
-    font-size:1.08rem;color:var(--brown);margin-top:12px;font-weight:600;
-  }
-  .hero-sub{
-    margin-top:8px;color:var(--clay);font-weight:700;
-    font-size:clamp(1.05rem,2.4vw,1.4rem);letter-spacing:1px;
-  }
-  .ribbon{
-    display:inline-block;margin:22px auto 0;
-    background:var(--olive);color:#fff;font-weight:800;
-    padding:9px 20px;border-radius:999px;font-size:.95rem;
-    box-shadow:0 6px 18px var(--shadow);
-  }
-  .hero-banner{
-    max-width:var(--maxw);margin:10px auto 0;padding:0 22px;
-  }
-  .hero-banner img{
-    width:100%;border-radius:22px;box-shadow:0 14px 40px var(--shadow);
-    aspect-ratio:16/9;object-fit:cover;object-position:center 40%;
-  }
-  .video-wrap{max-width:var(--maxw);margin:10px auto 0;padding:0 22px}
-  .video-wrap .frame{
-    position:relative;width:100%;aspect-ratio:16/9;
-    border-radius:22px;overflow:hidden;box-shadow:0 14px 40px var(--shadow);
-    background:#000;
-  }
-  .video-wrap iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
-
-  /* ---------- Books ---------- */
-  .covers-showcase{max-width:var(--maxw);margin:40px auto 0;padding:0 22px;text-align:center}
-  .covers-showcase img{max-width:560px;width:100%;margin:0 auto;filter:drop-shadow(0 16px 30px var(--shadow))}
-  .books{
-    max-width:var(--maxw);margin:0 auto;
-    padding:34px 22px 6px;
-    display:grid;grid-template-columns:1fr 1fr;gap:28px;
-  }
-  .book-card{text-align:center;padding:0 6px}
-  .book-card .eyebrow{display:inline-block;font-weight:800;letter-spacing:2px;font-size:.95rem;text-transform:uppercase;margin-bottom:6px}
-  .book-card.b1 .eyebrow{color:#a8443b}
-  .book-card.b2 .eyebrow{color:#2f6d86}
-  .book-card h3{font-size:clamp(2.2rem,5.4vw,4rem);line-height:1;margin-top:2px}
-  .book-card.b1 h3{color:#a8443b}
-  .book-card.b2 h3{color:#2f6d86}
-
-  /* ---------- Generic section ---------- */
-  section.band{padding:56px 0}
-  .band.alt{background:var(--sand-deep)}
-  .wrap{max-width:var(--maxw);margin:0 auto;padding:0 22px}
-  .sec-title{
-    text-align:center;font-size:clamp(2.6rem,5.5vw,3.8rem);
-    color:var(--clay-deep);margin-bottom:8px;
-  }
-  .sec-sub{text-align:center;color:var(--brown);max-width:720px;margin:0 auto 34px;font-size:1.05rem}
-
-  /* ---------- Carousel ---------- */
-  .carousel{position:relative;max-width:var(--maxw);margin:0 auto}
-  .carousel-track{
-    display:flex;gap:18px;overflow-x:auto;scroll-snap-type:x mandatory;
-    scroll-behavior:smooth;padding:6px 2px;
-    scrollbar-width:none;-ms-overflow-style:none;
-  }
-  .carousel-track::-webkit-scrollbar{display:none}
-  .carousel-slide{
-    flex:0 0 calc((100% - 36px)/3);scroll-snap-align:center;
-    border-radius:16px;overflow:hidden;box-shadow:0 10px 26px var(--shadow);
-    aspect-ratio:3/2;background:var(--sand-deep);
-  }
-  .carousel-slide img{width:100%;height:100%;object-fit:cover;display:block}
-  .carousel-btn{
-    position:absolute;top:50%;transform:translateY(-50%);z-index:3;
-    width:48px;height:48px;border-radius:50%;border:0;cursor:pointer;
-    background:var(--cream);color:var(--brown);
-    box-shadow:0 6px 18px var(--shadow);
-    font-size:1.5rem;line-height:1;display:flex;align-items:center;justify-content:center;
-    transition:background .2s,transform .2s;
-  }
-  .carousel-btn:hover{background:#fff;transform:translateY(-50%) scale(1.06)}
-  .carousel-btn.prev{left:-10px}
-  .carousel-btn.next{right:-10px}
-  .carousel-dots{display:flex;gap:9px;justify-content:center;margin-top:20px}
-  .carousel-dots button{
-    width:10px;height:10px;border-radius:50%;border:0;cursor:pointer;
-    background:var(--line);padding:0;transition:background .2s,transform .2s;
-  }
-  .carousel-dots button.active{background:var(--clay);transform:scale(1.25)}
-
-  /* ---------- About ---------- */
-  .about{display:grid;grid-template-columns:300px 1fr;gap:40px;align-items:center}
-  .about img{width:300px;height:300px;object-fit:cover;border-radius:16px;box-shadow:0 12px 32px var(--shadow)}
-  .about .bio{
-    background:var(--cream);border:1px solid var(--line);border-radius:18px;
-    padding:30px 34px;box-shadow:0 8px 22px var(--shadow);
-  }
-  .about p{margin-bottom:14px;color:var(--brown)}
-  .about p:last-child{margin-bottom:0}
-  .about .hi{font-family:'Amatic SC',cursive;font-weight:700;font-size:2.2rem;color:var(--clay-deep);line-height:1}
-
-  /* ---------- Features (Why unique) — minimalist, circular ---------- */
-  .features{
-    display:grid;grid-template-columns:repeat(3,1fr);gap:46px 32px;margin-top:26px;
-  }
-  .feature{background:none;border:0;box-shadow:none;text-align:center}
-  .feature .fimg{
-    width:124px;height:124px;border-radius:50%;overflow:hidden;
-    margin:0 auto 16px;background:#fff;box-shadow:0 5px 14px var(--shadow);
-  }
-  .feature .fimg img{width:100%;height:100%;object-fit:cover;object-position:center;display:block}
-  .feature .ftext{max-width:300px;margin:0 auto}
-  .feature h4{font-family:'Amatic SC',cursive;font-weight:700;font-size:1.45rem;color:var(--clay-deep);margin-bottom:7px;line-height:1.05}
-  .feature p{font-size:.95rem;color:var(--brown)}
-
-  /* ---------- Articles ---------- */
-  .articles{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
-  .article{
-    background:var(--cream);border:1px solid var(--line);border-radius:16px;
-    overflow:hidden;box-shadow:0 8px 20px var(--shadow);
-    transition:transform .2s ease;display:flex;flex-direction:column;
-  }
-  .article:hover{transform:translateY(-4px)}
-  .article .body{padding:20px 20px 22px;display:flex;flex-direction:column;gap:10px;flex:1}
-  .article .kick{color:var(--clay);font-weight:800;font-size:.72rem;letter-spacing:1px;text-transform:uppercase}
-  .article h4{font-family:'Amatic SC',cursive;font-size:1.08rem;color:var(--brown);line-height:1.35}
-  .article .more{margin-top:auto;color:var(--clay-deep);font-weight:700;font-size:.9rem}
-
-  /* ---------- Museums ---------- */
-  .museums{display:flex;justify-content:center}
-  .museums img{max-width:680px;width:100%;height:auto}
-
-  /* ---------- Reviews ---------- */
-  .reviews{display:grid;grid-template-columns:1fr 1fr;gap:24px;max-width:900px;margin:10px auto 0}
-  .review{
-    background:var(--cream);border:1px solid var(--line);border-radius:18px;
-    padding:26px 24px;box-shadow:0 8px 22px var(--shadow);
-    display:flex;flex-direction:column;
-  }
-  .review .stars{color:#e0a53f;font-size:1.05rem;letter-spacing:3px;margin-bottom:10px}
-  .review .rtitle{font-family:'Amatic SC',cursive;font-weight:700;font-size:1.55rem;color:var(--brown);line-height:1.05;margin-bottom:8px}
-  .review p{color:var(--brown);font-size:.98rem;font-style:italic;margin-bottom:16px;flex:1}
-  .review .who{font-weight:800;font-size:.95rem;color:var(--clay-deep);letter-spacing:.3px}
-
-  /* ---------- Blog ---------- */
-  .blog-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:18px;margin-top:10px}
-  .blog-card{
-    position:relative;aspect-ratio:1/1;border-radius:16px;overflow:hidden;
-    display:flex;align-items:center;justify-content:center;text-align:center;
-    border:1px solid var(--line);box-shadow:0 8px 22px var(--shadow);background:var(--cream);
-    transition:transform .2s ease,box-shadow .2s ease;
-  }
-  .blog-card:hover{transform:translateY(-5px);box-shadow:0 14px 30px var(--shadow)}
-  .blog-card:hover .bg{opacity:.3}
-  .blog-card .bg{
-    position:absolute;inset:0;background-size:cover;background-position:center;
-    opacity:.16;transition:opacity .2s ease;
-  }
-  .blog-card .btitle{
-    position:relative;z-index:2;font-family:'Amatic SC',cursive;font-weight:700;
-    font-size:1.5rem;line-height:1.05;color:var(--clay-deep);padding:18px;
-  }
-
-  /* ---------- FAQ ---------- */
-  .faq{max-width:760px;margin:0 auto}
-  .faq details{
-    background:var(--cream);border:1px solid var(--line);border-radius:14px;
-    padding:2px 22px;margin-bottom:14px;box-shadow:0 4px 14px var(--shadow);
-  }
-  .faq summary{
-    font-family:'Amatic SC',cursive;font-weight:700;font-size:1.55rem;color:var(--clay-deep);
-    cursor:pointer;padding:15px 0;list-style:none;display:flex;justify-content:space-between;gap:14px;
-  }
-  .faq summary::-webkit-details-marker{display:none}
-  .faq summary::after{content:'+';color:var(--clay);font-size:1.4rem;line-height:1}
-  .faq details[open] summary::after{content:'\2013'}
-  .faq .fa{color:var(--brown);padding:0 0 16px;margin:0}
-
-  /* ---------- Contact ---------- */
-  .contact-cta{display:flex;justify-content:center}
-  .mail-btn{
-    display:inline-flex;align-items:center;gap:12px;
-    background:var(--clay);color:#fff;font-weight:800;font-size:1.1rem;
-    padding:15px 30px;border-radius:999px;box-shadow:0 8px 20px var(--shadow);
-    transition:transform .15s ease,box-shadow .15s ease;
-  }
-  .mail-btn:hover{transform:translateY(-2px);box-shadow:0 12px 26px var(--shadow)}
-  .mail-btn svg{width:24px;height:24px;fill:currentColor}
-  .contact-email{text-align:center;margin-top:16px;color:var(--brown);font-weight:600}
-  .contact-email a{color:var(--clay-deep);text-decoration:underline}
-
-  /* ---------- Floating contact popup ---------- */
-  .contact-popup{
-    position:fixed;right:20px;bottom:20px;z-index:300;
-    display:flex;align-items:center;
-    background:var(--clay);color:#fff;border-radius:999px;
-    box-shadow:0 12px 30px rgba(60,45,25,.35);
-    animation:cpIn .45s ease both;
-  }
-  .contact-popup .cp-main{
-    display:flex;align-items:center;gap:10px;color:#fff;
-    font-weight:800;font-size:1rem;padding:14px 8px 14px 22px;
-  }
-  .contact-popup .cp-main svg{width:22px;height:22px;fill:currentColor}
-  .contact-popup .cp-close{
-    background:rgba(255,255,255,.22);color:#fff;border:0;cursor:pointer;
-    width:26px;height:26px;border-radius:50%;margin:0 12px 0 4px;
-    font-size:1.05rem;line-height:1;display:flex;align-items:center;justify-content:center;
-    transition:background .15s ease;
-  }
-  .contact-popup .cp-close:hover{background:rgba(255,255,255,.4)}
-  @keyframes cpIn{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:none}}
-  @media(max-width:480px){
-    .contact-popup{right:12px;bottom:12px}
-    .contact-popup .cp-main{padding:12px 6px 12px 18px;font-size:.95rem}
-  }
-
-  /* ---------- Footer ---------- */
-  footer{background:var(--brown);color:#f5ead6;padding:40px 22px;text-align:center}
-  footer .socials{display:flex;gap:18px;justify-content:center;margin-bottom:18px}
-  footer .socials a{
-    width:44px;height:44px;border-radius:50%;background:rgba(255,255,255,.12);
-    display:inline-flex;align-items:center;justify-content:center;transition:background .2s;
-  }
-  footer .socials a:hover{background:rgba(255,255,255,.24)}
-  footer .socials svg{width:22px;height:22px;fill:#f5ead6}
-  footer .copy{font-size:.82rem;opacity:.75}
-
-  /* ---------- Responsive ---------- */
-  @media(max-width:860px){
-    .carousel-slide{flex:0 0 100%}
-    .carousel-btn.prev{left:2px}
-    .carousel-btn.next{right:2px}
-  }
-  @media(min-width:861px) and (max-width:1024px){
-    .carousel-slide{flex:0 0 calc((100% - 18px)/2)}
-  }
-  /* About stays photo-left / text-right until small screens */
-  @media(max-width:620px){
-    .about{grid-template-columns:1fr;justify-items:center;text-align:center}
-    .about img{width:240px;height:240px}
-  }
-  /* Why-unique keeps 3 in a row, collapsing only on phones */
-  @media(max-width:560px){
-    .features{grid-template-columns:1fr}
-  }
-  @media(max-width:720px){
-    .reviews{grid-template-columns:1fr}
-  }
-  /* ---- Phones ---- */
-  @media(max-width:480px){
-    section.band{padding:40px 0}
-    .hero{padding:40px 18px 24px}
-    .nav-inner{padding:12px 18px}
-    .brand{font-size:1.6rem}
-    .wrap{padding:0 18px}
-    .hero-banner,.video-wrap{padding:0 18px}
-    .book-card .cap{padding:20px 20px 24px}
-    .book-card h3{font-size:1.7rem}
-    .about{gap:26px}
-    .about .bio{padding:22px 20px}
-    .museums img{max-width:100%}
-    .carousel-btn{width:40px;height:40px;font-size:1.3rem}
-    .features{gap:34px}
-    .contact-cta{gap:18px}
-  }
-
-
-/* ========== WARM EARTH THEME · reddish terracotta text, chaptered ========== */
-:root{
-  --sand:#dcab66; --sand-deep:#d2a052; --ink:#86300f;
-  --clay:#9c3d1a; --clay-deep:#9c3d1a; --brown:#86300f; --cream:#f7eedb;
-  --line:rgba(90,40,18,.22); --shadow:rgba(80,40,20,.20);
-}
-body{background:var(--sand);color:var(--ink)}
-header.nav{background:linear-gradient(180deg,rgba(220,171,102,.96),rgba(220,171,102,0));border-bottom:0}
-.brand,.brand small{color:var(--clay)}
-/* air between chapters */
-section.band{padding:94px 0}
-.band.alt{background:var(--sand-deep)}
-/* big headings, all in the reddish terracotta of the button */
-.sec-title{color:var(--clay);font-size:clamp(3.6rem,8.4vw,7rem);letter-spacing:1px;line-height:.98}
-.sec-sub{color:var(--brown)}
-.hero h1{color:var(--clay);font-size:clamp(3.8rem,13vw,8.4rem)}
-.hero-sub{color:var(--clay)}
-.book-card h3{font-size:clamp(2.7rem,6vw,4.6rem)}
-.book-card.b1 .eyebrow,.book-card.b1 h3{color:#a8443b}
-.book-card.b2 .eyebrow,.book-card.b2 h3{color:#2f6d86}
-.about .hi,.feature h4,.review .rtitle,.faq summary,.blog-card .btitle{color:var(--clay)}
-.about .hi{font-size:clamp(2.9rem,5.6vw,4rem)}
-.feature h4{font-size:2.15rem}.review .rtitle{font-size:2.2rem}.faq summary{font-size:2.15rem}.blog-card .btitle{font-size:1.85rem}
-.about p,.feature p,.review p,.contact-email{color:var(--brown)}
-/* warm light cards */
-.about .bio,.review,.faq details,.blog-card,.article{background:var(--cream);border-color:var(--line)}
-.feature .fimg{background:#fff;box-shadow:0 5px 14px var(--shadow)}
-.blog-card .bg{opacity:.15}.blog-card:hover .bg{opacity:.3}
-.review .stars{color:#c77a2e}
-/* buttons keep the reddish terracotta */
-.mail-btn,.contact-popup{background:var(--clay)}
-.mail-btn:hover{filter:brightness(1.08)}
-.contact-email a{color:var(--clay)}
-/* footer in the reddish terracotta */
-footer{background:var(--clay);color:#f6e6d6;border-top:0}
-footer .copy{color:#f1ddca}
-footer .socials a{background:rgba(255,255,255,.15)}
-footer .socials a:hover{background:rgba(255,255,255,.28)}
-footer .socials svg{fill:#f6e6d6}
-/* ---- About cube: fixed-size photo, text to the right and below ---- */
-.about{display:block;max-width:960px;margin:0 auto}
-.about .bio{background:var(--cream);border:1px solid var(--line);border-radius:22px;
-  padding:38px 42px;box-shadow:0 20px 50px var(--shadow)}
-.about .bio::after{content:"";display:block;clear:both}
-.about-portrait{float:left;width:300px;height:300px;object-fit:cover;border-radius:16px;
-  margin:8px 32px 16px 0;box-shadow:0 14px 30px var(--shadow)}
-.about .hi{margin-bottom:10px}
-@media(max-width:640px){
-  .about .bio{padding:26px 22px}
-  .about-portrait{float:none;display:block;width:240px;height:240px;margin:0 auto 22px}
-}
-/* ---- stronger, clearly-visible scroll entrances (scrollcraft reveals) ---- */
-[data-sc-in]{will-change:opacity,transform}
-/* MORE pronounced entrances, on individual elements */
-[data-sc-in]:not(.sc-in),[data-sc-stagger]>*:not(.sc-in){opacity:0;transform:translateY(48px) scale(.972)}
-.sc-in,[data-sc-stagger]>.sc-in{opacity:1!important;transform:none!important}
-.sec-title[data-sc-in]:not(.sc-in),.hero h1[data-sc-in]:not(.sc-in){transform:translateY(66px) scale(.985)}
-/* fail-safe: show everything if JS is blocked */
-html:not(.js) [data-sc-in],html:not(.js) [data-sc-stagger]>*{opacity:1!important;transform:none!important}
-
-
-/* ===== TERRACOTTA GROUND · white type · wheat CTA (final override) ===== */
-:root{
-  --sand:#9c3d1a; --sand-deep:#8d3414; --ink:#ffffff;
-  --clay:#f5deb3; --clay-deep:#ffffff; --brown:#f4e9dc; --cream:#87330f;
-  --line:rgba(245,222,179,.20); --shadow:rgba(0,0,0,.33);
-}
-body{background:var(--sand);color:#fff}
-header.nav{background:linear-gradient(180deg,rgba(156,61,26,.97),rgba(156,61,26,0))}
-.brand,.brand small{color:#fff}
-.sec-title,.hero h1,.hero-sub,.about .hi,.feature h4,.review .rtitle,.faq summary,.blog-card .btitle{color:#fff}
-.book-card.b1 .eyebrow,.book-card.b1 h3,.book-card.b2 .eyebrow,.book-card.b2 h3{color:#fff}
-.sec-sub,.about p,.feature p,.review p,.contact-email,.faq .fa{color:var(--brown)}
-.about .bio,.review,.faq details,.blog-card,.article{background:var(--cream);border-color:var(--line);color:#fff}
-.feature .fimg{background:#fff}
-.blog-card .bg{opacity:.2}.blog-card:hover .bg{opacity:.36}
-.review .stars{color:#f0c66e}
-/* wheat CTA that pops yet harmonises with the ground */
-.mail-btn,.contact-popup{background:#f5deb3}
-.mail-btn{color:#7a2e10;box-shadow:0 10px 26px rgba(0,0,0,.32)}
-.mail-btn svg{fill:#7a2e10}
-.mail-btn:hover{background:#f9e9cb;filter:none;transform:translateY(-2px)}
-.contact-popup .cp-main{color:#7a2e10}
-.contact-popup .cp-main svg{fill:#7a2e10}
-.contact-popup .cp-close{background:rgba(122,46,16,.22);color:#7a2e10}
-.contact-email a{color:#f5deb3}
-.faq summary::after{color:#f5deb3}
-footer{background:#842f11;color:#f4e9dc;border-top:0}
-footer .copy{color:#f1ddca}
-footer .socials a{background:rgba(245,222,179,.16)}
-footer .socials a:hover{background:rgba(245,222,179,.3)}
-footer .socials svg{fill:#f4e9dc}
-
-
-/* ===== WHEAT boxes + wheat for same-as-background sections (final) ===== */
-/* text boxes -> wheat with dark text, so they pop off the terracotta ground */
-.about .bio,.review,.blog-card,.article,.faq details{background:#f5deb3;border-color:rgba(122,46,16,.22);color:#5a2a12}
-.review .rtitle,.blog-card .btitle,.faq summary,.about .hi{color:#7a2e10}
-.review p,.about p,.faq .fa,.article p{color:#5a2a12}
-.review .stars{color:#c6791f}
-.faq summary::after{color:#7a2e10}
-.blog-card .bg{opacity:.12}.blog-card:hover .bg{opacity:.24}
-/* sections whose ground matched the background -> wheat ground, dark type */
-.band.alt{background:#f5deb3}
-.band.alt .sec-title,.band.alt .about .hi,.band.alt .feature h4{color:#7a2e10}
-.band.alt .sec-sub,.band.alt .feature p,.band.alt>.wrap>p,.band.alt .contact-email{color:#5a2a12}
-/* cards inside a wheat section -> near-white so they separate from the wheat */
-.band.alt .about .bio,.band.alt .review,.band.alt .faq details,.band.alt .blog-card,.band.alt .article{background:#fffdf6;border-color:rgba(122,46,16,.15)}
-/* the CTA inside a wheat section -> terracotta so it still pops */
-.band.alt .mail-btn{background:#9c3d1a;color:#fff}
-.band.alt .mail-btn svg{fill:#fff}
-.band.alt .mail-btn:hover{background:#86330f;transform:translateY(-2px)}
-.band.alt .contact-email a{color:#9c3d1a}
-
-</style>
+<link rel="preload" href="fonts/amatic-700.woff2" as="font" type="font/woff2" crossorigin>
 <!-- Google tag (gtag.js) -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-SHNM9NC6ZZ"></script>
 <script>
@@ -594,380 +130,392 @@ footer .socials svg{fill:#f4e9dc}
   gtag('js', new Date());
   gtag('config', 'G-SHNM9NC6ZZ');
 </script>
+<style>
+@font-face{font-family:'Amatic SC';font-weight:700;font-display:swap;src:url(fonts/amatic-700.woff2) format('woff2')}
+@font-face{font-family:'Barlow';font-weight:500;font-display:swap;src:url(fonts/barlow-500.woff2) format('woff2')}
+@font-face{font-family:'Barlow';font-weight:700;font-display:swap;src:url(fonts/barlow-700.woff2) format('woff2')}
+
+:root{color-scheme:light;--sun:#f1e78f;--ochre:#e3a33c;--teal:#22708b;--deep:#0f3f52;--red:#9f3b20;--soil:#2b1610;--bone:#fffdf0;
+--disp:'Amatic SC',cursive;--text:'Barlow',system-ui,sans-serif;--gut:clamp(20px,5vw,72px)}
+*{box-sizing:border-box;min-width:0}
+html{background:var(--soil);overflow-x:clip}
+body{margin:0;font:500 clamp(17px,1.25vw,21px)/1.55 var(--text);color:var(--soil);overflow-x:clip;-webkit-font-smoothing:antialiased}
+h1,h2,h3,p,ul,figure,blockquote{margin:0}
+h2{font:700 clamp(58.96px,8.844vw,139.4px)/0.98 var(--disp);text-wrap:balance}
+h3{font:700 clamp(34.84px,3.216vw,48.24px)/1.05 var(--disp)}
+p{max-width:34em;text-wrap:pretty}a{color:inherit;text-underline-offset:.2em}
+:focus-visible{outline:3px solid currentColor;outline-offset:4px}
+.btn{display:inline-flex;align-items:center;min-height:54px;padding:10px 26px;font:700 20px/1 var(--text);text-decoration:none;border:0;cursor:pointer;background:var(--sun);color:var(--soil);border-radius:14px 10px 16px 9px;transition:transform .2s}
+.btn:hover{transform:rotate(-1.5deg) scale(1.04)}.btn.dark{background:var(--soil);color:var(--sun)}
+/* Every section is a soil layer. JS sets --in (arriving), --p (pinned progress), --out (being buried). */
+.layer{position:relative;background-color:var(--g);background-image:var(--bones);background-size:300px 300px}
+.js .layer{position:sticky}
+.stage{position:sticky;top:0;height:100vh;height:100svh;overflow:clip}
+.long{height:230vh}
+.wrap{max-width:1320px;margin:auto;padding:clamp(80px,13vh,150px) var(--gut)}
+.edges{position:absolute;left:0;right:0;bottom:calc(100% - 1px);height:0;overflow-x:clip;overflow-y:visible;pointer-events:none}
+.edges svg{position:absolute;left:50%;margin-left:calc(max(1440px,100vw)/-2);bottom:0;width:max(1440px,100vw);max-width:none;display:block;transform-origin:50% 100%;}
+.calm .edges svg{transform:scaleY(.15)}
+.js .gone{visibility:hidden}
+.live .mv{will-change:transform}.live .copy,.live .shade,.live .floor{will-change:transform,opacity}
+#probe{position:fixed;top:0;width:1px;height:100vh;height:100svh;visibility:hidden;pointer-events:none}
+.shade{opacity:0;position:absolute;inset:0;background:var(--soil);pointer-events:none;z-index:20}
+.sink{transform-origin:50% 80%}
+.sk{position:absolute;display:block;background:center/contain no-repeat}
+:root{--bones:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20width%3D%27300%27%20height%3D%27300%27%3E%3Cg%20fill%3D%27none%27%20stroke%3D%27%23fff%27%20stroke-opacity%3D%27.17%27%20stroke-width%3D%271.6%27%3E%3Cpath%20transform%3D%27translate%2860%2060%29%20rotate%2830%29%20scale%281%29%27%20d%3D%27M-22-5C-34-14-42%200-32%203-42%208-30%2020-22%208L22%208C30%2020%2042%208%2032%203%2042%200%2034-14%2022-5Z%27/%3E%3Cpath%20transform%3D%27translate%28210%2045%29%20rotate%28-50%29%20scale%280.8%29%27%20d%3D%27M-22-5C-34-14-42%200-32%203-42%208-30%2020-22%208L22%208C30%2020%2042%208%2032%203%2042%200%2034-14%2022-5Z%27/%3E%3Cpath%20transform%3D%27translate%28140%20150%29%20rotate%2875%29%20scale%280.9%29%27%20d%3D%27M-22-5C-34-14-42%200-32%203-42%208-30%2020-22%208L22%208C30%2020%2042%208%2032%203%2042%200%2034-14%2022-5Z%27/%3E%3Cpath%20transform%3D%27translate%28255%20190%29%20rotate%2815%29%20scale%281%29%27%20d%3D%27M-22-5C-34-14-42%200-32%203-42%208-30%2020-22%208L22%208C30%2020%2042%208%2032%203%2042%200%2034-14%2022-5Z%27/%3E%3Cpath%20transform%3D%27translate%2860%20235%29%20rotate%28-25%29%20scale%280.85%29%27%20d%3D%27M-22-5C-34-14-42%200-32%203-42%208-30%2020-22%208L22%208C30%2020%2042%208%2032%203%2042%200%2034-14%2022-5Z%27/%3E%3Cpath%20d%3D%27M150%20255h60M160%20245l8%2020M174%20243l8%2024M188%20246l7%2018M210%20255l14-10v20zM150%20255l-16-9q-8%209%200%2018z%27/%3E%3Cpath%20d%3D%27M95%20130l18-8%2010%2014-8%2018-20-4z%20M30%20140l9%2012M39%20140l-9%2012%27/%3E%3C/g%3E%3C/svg%3E");--bone1:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%27-42%20-30%2084%2060%27%3E%3Cpath%20transform%3D%27rotate%28-20%29%27%20d%3D%27M-22-5C-34-14-42%200-32%203-42%208-30%2020-22%208L22%208C30%2020%2042%208%2032%203%2042%200%2034-14%2022-5Z%27/%3E%3C/svg%3E")}
+.sk.bear{background-image:url(images/site/bear.webp);aspect-ratio:1100/631}
+.sk.mammoth{background-image:url(images/site/mammoth.webp);aspect-ratio:1500/787}
+.sk.deer{background-image:url(images/site/deer.webp);aspect-ratio:900/1111}
+.sk.pig{background-image:url(images/site/pig.webp);aspect-ratio:1200/553}
+.sk.cow{background-image:url(images/site/cow.webp);aspect-ratio:1400/931}
+.sk.sheep{background-image:url(images/site/sheep.webp);aspect-ratio:1100/852}
+.sk.goat{background-image:url(images/site/goat.webp);aspect-ratio:800/646}
+.sk.antelope{background-image:url(images/site/antelope.webp);aspect-ratio:700/741}
+.sk.dog{background-image:url(images/site/dog.webp);aspect-ratio:700/928}
+.sk.mammoth.teal{background-image:url(images/site/mammoth_teal.webp)}
+.sk.cow.teal{background-image:url(images/site/cow_teal.webp)}
+
+header{position:fixed;inset:0 0 auto;z-index:90;display:flex;justify-content:space-between;align-items:center;padding:14px var(--gut);pointer-events:none;color:var(--soil);transition:color .3s}
+header a{pointer-events:auto}header.lt{color:var(--bone)}
+.logo{font:700 33.5px/1 var(--disp);text-decoration:none;padding:12px 0;white-space:nowrap;transition:opacity .3s}.deep .logo{opacity:0;visibility:hidden}
+header .btn{white-space:nowrap;margin-left:auto;min-height:46px;font-size:17px;padding:8px 18px}header.lt .btn{background:var(--sun);color:var(--soil)}
+.core{position:fixed;z-index:80;right:18px;top:50%;translate:0 -50%;display:none;width:26px;border-radius:13px;border:3px solid var(--bone);box-shadow:0 6px 18px rgba(43,22,16,.35);background:var(--soil)}
+.core a{display:block;height:46px;position:relative;background:var(--g)}
+.core a:first-child{border-radius:10px 10px 0 0}.core a:last-of-type{border-radius:0 0 10px 10px}
+.core span{position:absolute;right:36px;top:50%;translate:0 -50%;white-space:nowrap;background:var(--soil);color:var(--bone);padding:4px 12px 6px;border-radius:8px;font:700 24.12px/1.1 var(--disp);opacity:0;pointer-events:none;transition:opacity .15s}
+.core a:hover span,.core a:focus-visible span{opacity:1}
+.core b{position:absolute;left:-9px;right:-9px;height:7px;top:0;margin-top:-3px;border-radius:4px;background:var(--bone);box-shadow:0 0 0 2px var(--soil);pointer-events:none}
+@media(min-width:1000px){.core{display:block}}@media(max-width:699px){.logo{display:none}}
+@media(max-width:699px){.edges svg{width:720px;margin-left:-360px}#what .wrap,#inside .wrap,#who .wrap,#ask .wrap{padding-top:72px;padding-bottom:64px}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
 </head>
 <body>
+<header id="bar"><a class="logo" href="#top">ZooArchaeology for Kids</a><a class="btn dark" href="#order">Order the set</a></header>
 
-<!-- ================= VIDEO (first on entry, autoplay, mutes on scroll) ================= -->
-<section id="heroVideo" class="is-muted" aria-label="ZooArchaeology for Kids trailer">
-  <div class="vposter" aria-hidden="true"><img src="images/hero-excavation.jpg" alt=""></div>
-  <div class="vframe">
-    <iframe id="heroVideoFrame"
-      src="https://www.youtube.com/embed/mF5PBV6xM4s?autoplay=1&mute=1&playsinline=1&loop=1&playlist=mF5PBV6xM4s&controls=0&rel=0&modestbranding=1&enablejsapi=1"
-      title="ZooArchaeology for Kids trailer"
-      allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen></iframe>
-  </div>
-  <div class="vtap" id="heroVideoTap" aria-hidden="true"></div>
+<main>
+<!-- ============ OPENING VIDEO ============ -->
+<style>
+#top{--g:var(--deep);height:140vh;color:var(--bone)}
+#top .stage{background:var(--deep)}
+.film{position:absolute;inset:0;overflow:clip;}
+.film iframe,.film video{position:absolute;left:50%;top:50%;translate:-50% -50%;width:max(100vw,177.78svh);height:max(56.25vw,100svh);border:0;object-fit:cover;pointer-events:none;opacity:0;transition:opacity .8s}
+.film.on iframe,.film.on video{opacity:1}
+.wait{position:absolute;inset:0;display:grid;place-items:center;background:var(--bones),radial-gradient(70% 80% at 50% 45%,#22708b,#0f3f52);background-size:300px,auto;transition:opacity .8s}
+.film.on .wait{opacity:0;visibility:hidden}
+.wait img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+#top .mound{height:auto;}#top .mound svg{height:17svh}
+#top .say p{font:700 clamp(32.16px,3.082vw,48.24px)/1.1 var(--disp)}
+/* phones: the whole film is shown uncropped and the next layer already peeks out below */
+@media(max-width:699px){#top,#top .stage{height:calc(66px + 56.25vw + 226px)}.film{top:66px;bottom:226px;transform:none}.film iframe,.film video{width:100vw;height:56.25vw}#top .mound svg{height:0}#top .mound::after{height:226px;top:auto;bottom:0}#top .say{bottom:181px}#top .say p{font-size:31px}#top .say .btn{display:none}}
+</style>
+<section class="layer" id="top" data-lt data-name="Video">
+ <div class="stage">
+  <div class="film" id="film" data-yt="mF5PBV6xM4s" data-mp4=""><div class="wait"><img src="images/site/poster.webp" alt="Both books lying in an excavation, surrounded by a brush, picks and bones"></div></div>
+  <div class="mound" style="--f:#2b1610"><svg viewBox="0 0 1200 240" preserveAspectRatio="none"><path fill="#2b1610" d="M0 70C120 34 210 62 330 78s190 40 300 34 200-54 320-56 160-30 250-8V240H0z"/></svg></div>
+  <div class="say"><p>A book series by Dr. Linoy Namdar</p><a class="btn" href="#order">Order the set, €40</a></div>
+ </div>
 </section>
 
-<!-- ================= NAV ================= -->
-<header class="nav">
-  <div class="nav-inner">
-    <div class="brand">ZooArchaeology for Kids<small>A Book Series by Dr. Linoy Namdar</small></div>
-  </div>
-</header>
-
-<!-- ================= HERO ================= -->
-<div class="hero">
-  <h1 data-sc-in>ZooArchaeology for Kids</h1>
-  <p class="hero-sub">A Book Series by Dr. Linoy Namdar</p>
-</div>
-<!-- ================= BOOKS ================= -->
-<section id="books" class="books" data-sc-in data-sc-stagger="130" style="padding-top:40px">
-  <div class="book-card b1">
-    <span class="eyebrow">Book I</span>
-    <h3>HUNTER-GATHERERS AND WILD SPECIES</h3>
-  </div>
-  <div class="book-card b2">
-    <span class="eyebrow">Book II</span>
-    <h3>THE NEOLITHIC REVOLUTION</h3>
-  </div>
+<!-- ============ HERO ============ -->
+<style>
+#hero{height:160vh;--g:var(--sun)}
+#hero .stage{background:radial-gradient(90% 70% at 50% 62%,#fffbd6 0,transparent 70%)}
+.title{position:absolute;left:0;right:0;top:clamp(64px,8.5svh,100px);z-index:2;text-align:center;font:700 min(18.4vw,34.5svh)/.92 var(--disp);letter-spacing:.005em;color:var(--red)}
+.title span{display:block;white-space:nowrap}.title .b{font-size:.62em;margin-top:.02em}
+.title i{font-style:normal;display:inline-block;animation:up .8s cubic-bezier(.2,1.2,.4,1) both;animation-delay:calc(var(--n)*35ms)}
+.js #hero:not(.seen) .title i{animation-play-state:paused}
+@keyframes up{from{transform:translateY(70vh) rotate(24deg)}}
+#hero .sk{z-index:2}
+#hero .mammoth{width:min(34vw,54svh);right:2vw;bottom:21.5svh}
+#hero .cow{width:min(23vw,37svh);left:4vw;bottom:21svh}
+.mound{position:absolute;left:-5%;width:110%;bottom:-2px;z-index:5;}
+.mound svg{display:block;width:100%;height:27svh}
+.mound.back{z-index:3;}
+.mound::after{content:"";position:absolute;top:calc(100% - 2px);left:0;right:0;height:30svh;background:var(--f)}
+.finds{position:absolute;inset:0;pointer-events:none;--u:1svh}.fb{z-index:4}.ff{z-index:6}
+.fd{position:absolute;left:var(--x);top:var(--y);width:calc(var(--w)*var(--u));height:auto;transform:translate(-50%,-100%) rotate(var(--r));overflow:visible}
+.ff .fd{transform:translate(-50%,-60%) rotate(var(--r));filter:drop-shadow(0 .5svh 0 rgba(43,22,16,.35))}
+.say{position:absolute;z-index:7;left:var(--gut);right:var(--gut);bottom:clamp(20px,4.5svh,44px);display:flex;gap:24px 48px;align-items:center;justify-content:space-between;color:var(--bone)}
+.say p{max-width:29em;line-height:1.35}
+@media(min-width:1000px){.say{right:calc(var(--gut) + 30px)}}
+@media(max-width:699px){.finds{--u:.62svh}.fd{left:var(--mx1);top:var(--my1)}.title{top:12.5svh;font-size:20.6vw}.title .b{font-size:1.3em;line-height:.86}#hero .mound{bottom:20svh}.mound svg{height:18svh}.mound g{display:none}.say p{font-size:17px}.say{flex-direction:column;align-items:flex-start;gap:14px}#hero .mammoth{width:74vw;right:-14vw;bottom:34.5svh}#hero .cow{width:50vw;left:-3vw;bottom:35svh}}
+</style>
+<section class="layer" id="hero" data-name="The books" data-e="#0f3f52,#9f3b20,#e3a33c">
+ <div class="stage"><div class="sink" style="position:absolute;inset:0">
+  <h1 class="title" aria-label="ZooArchaeology for Kids"><span class="a" aria-hidden="true">ZooArchaeology</span><span class="b" aria-hidden="true">for Kids</span></h1>
+  <i class="sk mammoth teal"></i><i class="sk cow teal"></i>
+  <div class="mound back" style="--f:#c9812b"><svg viewBox="0 0 1200 240" preserveAspectRatio="none"><path fill="#c9812b" d="M0 90C140 40 250 70 390 44S640 10 800 52s260-8 400 30V240H0z"/></svg></div>
+  <div class="finds fb" aria-hidden="true"><svg class="fd" style="--w:13.5;--x:33.5%;--y:76.5%;--mx1:40%;--my1:63.5%;--r:-9deg" viewBox="0 0 200 300"><g stroke="#2b1610" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"><path d="M92 40h16v170H92z" fill="#c98a45"/><path d="M66 12h68q8 0 8 8v4q0 8-8 8h-20l-6 14H92l-6-14H66q-8 0-8-8v-4q0-8 8-8z" fill="#c98a45"/><path d="M58 196q42-10 84 0v96H58z" fill="#dfe5e2"/><path d="M100 196v60" fill="none"/></g><path d="M8 304C36 272 68 262 98 262S169 276 192 304Z" fill="#a9661f"/><path d="M49 286q12-10 26-10M118 280q14 0 24 10" fill="none" stroke="#8a5118" stroke-width="5" stroke-linecap="round"/></svg><svg class="fd" style="--w:8;--x:65.5%;--y:76.5%;--mx1:60%;--my1:64%;--r:5deg" viewBox="0 0 200 300"><g stroke="#2b1610" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"><path d="M90 8h20v282H90z" fill="#fffdf0"/><path d="M90 52h20v44H90zM90 140h20v44H90zM90 228h20v44H90z" fill="#b8321c"/></g><path d="M38 304C57 272 78 262 98 262S146 276 162 304Z" fill="#a9661f"/><path d="M66 286q12-10 26-10M112 280q14 0 24 10" fill="none" stroke="#8a5118" stroke-width="5" stroke-linecap="round"/></svg><svg class="fd" style="--w:11.5;--x:49.5%;--y:74.5%;--mx1:50.5%;--my1:63%;--r:-3deg" viewBox="0 0 240 250"><g stroke="#2b1610" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"><path d="M150 96L196 8l14 8-40 92z" fill="#c98a45"/><path d="M46 92q74-92 148 0" fill="none" stroke-width="7"/><path d="M40 94h160l-20 146H60z" fill="#aebbb9"/><path d="M48 150h144M54 196h132" fill="none" stroke="#7f8f8e"/><ellipse cx="120" cy="94" rx="80" ry="20" fill="#6d4226"/><path d="M62 92q18-30 46-20 26-24 52 0 18 2 18 20-58 22-116 0z" fill="#8a5731"/></g></svg></div>
+  <div class="mound" style="--f:#6d2a17"><svg viewBox="0 0 1200 240" preserveAspectRatio="none"><path fill="#8a3520" d="M0 60C120 24 210 62 330 74s190 46 300 40 200-60 320-62 160-34 250-8V240H0z"/><path fill="#6d2a17" d="M0 118c150-34 260 14 420 20s230 18 360-8 260-46 420-22V240H0z"/></svg></div>
+  <div class="finds ff" aria-hidden="true"><svg class="fd" style="--w:17;--x:45.5%;--y:81%;--mx1:24%;--my1:72%;--r:-16deg" viewBox="0 0 260 100"><g stroke="#2b1610" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"><path d="M8 50L112 12q14 38 0 76z" fill="#dfe5e2"/><path d="M14 50h98" fill="none" stroke="#aebbb9"/><path d="M114 44q20 0 24-10h14v32h-14q-4-10-24-10z" fill="#aebbb9"/><path d="M152 30h82q18 0 18 20t-18 20h-82z" fill="#c98a45"/><path d="M170 32v36" fill="none"/></g></svg><svg class="fd" style="--w:7;--x:53%;--y:80%;--mx1:48%;--my1:68.6%;--r:12deg" viewBox="0 0 150 120"><g stroke="#2b1610" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"><path d="M14 40L70 8l66 30-20 68-66 6z" fill="#c4623a"/><path d="M26 58l16-14 14 16 16-16 14 16 16-16 14 14" fill="none" stroke="#fff2cf"/><path d="M32 84q36 10 82-2" fill="none" stroke="#fff2cf"/></g></svg><img class="fd" style="--w:21;--x:62.5%;--y:88.5%;--mx1:86%;--my1:69.3%;--r:-8deg" src="images/site/skull.webp" alt=""><svg class="fd" style="--w:17;--x:52.5%;--y:92.5%;--mx1:50%;--my1:72.6%;--r:14deg" viewBox="0 0 280 100"><g stroke="#2b1610" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"><path d="M8 20q54-8 84-4v68q-30 4-84-4 10-30 0-60z" fill="#f3e6c0"/><path d="M22 34h62M20 50h64M22 66h62" fill="none" stroke="#b99a63" stroke-width="4"/><path d="M92 14h34v72H92z" fill="#aebbb9"/><path d="M126 22q26 0 40 16 54-8 100 2 8 10 0 20-46 10-100 2-14 16-40 16z" fill="#b8321c"/><circle cx="250" cy="50" r="5" fill="#2b1610"/></g></svg><svg class="fd" style="--w:20;--x:31.5%;--y:80%;--mx1:11%;--my1:68.3%;--r:-24deg" viewBox="0 0 300 230"><g stroke="#2b1610" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"><path d="M66 58l20-18 200 166-16 20z" fill="#c98a45"/><path d="M8 120Q34 30 140 8q10 8 6 20Q62 50 26 128z" fill="#dfe5e2"/><path d="M58 34l30-16 26 34-34 24z" fill="#aebbb9"/></g></svg><svg class="fd" style="--w:10;--x:59%;--y:84%;--mx1:66%;--my1:69%;--r:30deg" viewBox="0 0 110 60"><path transform="translate(55 28) rotate(-14) scale(1.15)" d="M-22-5C-34-14-42 0-32 3-42 8-30 20-22 8L22 8C30 20 42 8 32 3 42 0 34-14 22-5Z" fill="#fffdf0" stroke="#2b1610" stroke-width="3.4" stroke-linejoin="round"/></svg><svg class="fd" style="--w:9;--x:43%;--y:88.5%;--mx1:38%;--my1:73.2%;--r:-24deg" viewBox="0 0 110 60"><path transform="translate(55 28) rotate(-14) scale(1.15)" d="M-22-5C-34-14-42 0-32 3-42 8-30 20-22 8L22 8C30 20 42 8 32 3 42 0 34-14 22-5Z" fill="#fffdf0" stroke="#2b1610" stroke-width="3.4" stroke-linejoin="round"/></svg><svg class="fd" style="--w:12;--x:71.5%;--y:84.5%;--mx1:68%;--my1:72.6%;--r:-10deg" viewBox="0 0 210 110"><g stroke="#2b1610" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"><path d="M10 26q10-14 24-6 10 40 60 46 60 4 82-40 8-14 22-6 8 10-2 24-24 52-94 52T10 26z" fill="#fffdf0"/><path d="M62 62l4-14 12 2 4-10 12 6 6-10 12 6 6-8 10 4 2 14" fill="#fffdf0"/></g></svg><svg class="fd" style="--w:10;--x:76.5%;--y:81%;--mx1:31%;--my1:67.6%;--r:8deg" viewBox="0 0 110 60"><path transform="translate(55 28) rotate(-14) scale(1.15)" d="M-22-5C-34-14-42 0-32 3-42 8-30 20-22 8L22 8C30 20 42 8 32 3 42 0 34-14 22-5Z" fill="#fffdf0" stroke="#2b1610" stroke-width="3.4" stroke-linejoin="round"/></svg><svg class="fd" style="--w:11;--x:9%;--y:83%;--mx1:7%;--my1:73%;--r:20deg" viewBox="0 0 110 60"><path transform="translate(55 28) rotate(-14) scale(1.15)" d="M-22-5C-34-14-42 0-32 3-42 8-30 20-22 8L22 8C30 20 42 8 32 3 42 0 34-14 22-5Z" fill="#fffdf0" stroke="#2b1610" stroke-width="3.4" stroke-linejoin="round"/></svg><svg class="fd" style="--w:5.5;--x:24%;--y:82.5%;--mx1:75%;--my1:67%;--r:-30deg" viewBox="0 0 150 120"><g stroke="#2b1610" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"><path d="M14 40L70 8l66 30-20 68-66 6z" fill="#c4623a"/><path d="M26 58l16-14 14 16 16-16 14 16 16-16 14 14" fill="none" stroke="#fff2cf"/><path d="M32 84q36 10 82-2" fill="none" stroke="#fff2cf"/></g></svg></div>
+  <div class="say"><p>Two illustrated books about ancient animals and the people who lived with them. Written and designed by zooarchaeologist Dr. Linoy Namdar, for ages 6 to 16.</p><a class="btn" href="#order">Order the set, €40</a></div>
+ </div></div>
 </section>
 
-<div class="hero-banner" data-sc-act="flow" style="margin-top:18px">
-  <img data-sc-reveal="up" data-sc-reveal-at="0.06 0.58" src="images/hero-excavation.jpg" alt="Both ZooArchaeology for Kids books laid on an excavation site with archaeology tools">
-</div>
-
-<!-- ================= INSIDE THE BOOKS ================= -->
-<section id="inside" class="band">
-  <div class="wrap">
-    <div class="carousel">
-      <button class="carousel-btn prev" aria-label="Previous" onclick="slideCarousel(-1)">‹</button>
-      <div class="carousel-track" id="carouselTrack">
-        <div class="carousel-slide"><img src="images/book-hunter-archer.jpg" alt="Young hunter with a bow and arrow"></div>
-        <div class="carousel-slide"><img src="images/book-mammoth-skeleton.jpg" alt="Mammoth skeleton diagram"></div>
-        <div class="carousel-slide"><img src="images/book-mammoth.jpg" alt="The woolly mammoth illustration"></div>
-        <div class="carousel-slide"><img src="images/book-deer-skeleton.jpg" alt="Red deer skeleton diagram"></div>
-        <div class="carousel-slide"><img src="images/book-dog-skeleton.jpg" alt="Dog skeleton diagram, a carnivore"></div>
-        <div class="carousel-slide"><img src="images/book-goat-skeleton.jpg" alt="Sheep and goat skeleton diagrams, herbivores"></div>
-        <div class="carousel-slide"><img src="images/book-goat-milk.jpg" alt="A goat being milked"></div>
-      </div>
-      <button class="carousel-btn next" aria-label="Next" onclick="slideCarousel(1)">›</button>
-      <div class="carousel-dots" id="carouselDots"></div>
-    </div>
-  </div>
+<!-- ============ WHAT IS IT ============ -->
+<style>
+#what{--g:var(--ochre)}
+#what .wrap{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:clamp(30px,5vw,90px);align-items:center;min-height:100svh}
+.lit{font:700 clamp(50.92px,6.566vw,107.2px)/1.02 var(--disp)}.lit span{opacity:.22}.lit .on{opacity:1;transition:opacity .35s}
+#what p+p{margin-top:26px}
+.print{background:var(--bone);padding:14px 14px 0;box-shadow:0 26px 50px -14px rgba(43,22,16,.55);border-radius:4px}
+.print img{display:block;width:100%}.print figcaption{padding:10px 4px 14px;font:700 28.14px/1.2 var(--disp)}
+#what .print{width:100%}
+@media(max-width:899px){#what .wrap{grid-template-columns:minmax(0,1fr)}#what .print{width:100%;margin:0}}
+</style>
+<section class="layer" id="what" data-name="What is it?" data-e="#f6d98a,#c9812b">
+ <div class="sink"><div class="wrap">
+  <div><h2 class="lit">A zooarchaeologist reads the past in animal bones.</h2>
+  <p style="margin-top:28px">How old was this goat? Did farmers drink its milk? What was for dinner? The answers are in the ground.</p>
+  <p>So keep scrolling. The deeper you dig, the older it gets.</p></div>
+  <figure class="print"><img src="images/site/desk.webp" alt="Both books on a wooden desk beside a magnifying glass, a stone and a drawing of a skeleton"><figcaption>Two books, ready for a closer look</figcaption></figure>
+ </div></div>
 </section>
 
-<!-- ================= ABOUT ================= -->
-<section id="about" class="band alt" data-sc-act="flow">
-  <div class="wrap">
-    <div class="about">
-      <div class="bio">
-        <img class="about-portrait" src="images/author-headshot.jpg" alt="Dr. Linoy Namdar">
-        <p class="hi" data-sc-in>About the Author</p>
-        <p>I'm Dr. Linoy Namdar, an archaeologist specializing in Zooarchaeology, exploring the fascinating bond between humans and animals in the ancient world.</p>
-        <p>I am a research fellow in the Eötvös Loránd University (ELTE), Hungary under the Momentum MSCA Postdoctoral Fellowship. My research focus on the animals' role as products in shaping long-distance interactions between Copper Age communities in the Carpathian Basin.</p>
-        <p>In 2024, I embarked on a new adventure, writing and designing a children's book series called ZooArchaeology for Kids. These educational books are my way of sharing the captivating stories of human and animals connections throughout archaeological history with young (and young-at-heart!) readers. The books are sold here on this website, and in selected museum shops. For any questions, you are welcome to send me a message via the Contact section.</p>
-        <p>Come explore the fascinating tales hidden within the bones!</p>
-      </div>
-    </div>
-  </div>
+<!-- ============ BOOKS ============ -->
+<style>
+.bk .stage{perspective:1700px;color:var(--bone)}
+.bk .copy{position:absolute;z-index:6;left:var(--gut);top:45%;width:min(38vw,560px);}
+.bk{}
+.bk .copy p{margin-top:22px}.bk .no{font:700 clamp(34.84px,3.216vw,48.24px)/1 var(--disp);color:var(--sun);margin-bottom:12px}
+.book{--w:min(32vw,48svh,450px);--h:calc(var(--w)*1.312);--d:calc(var(--w)*.105);position:absolute;z-index:4;left:67%;top:51%;width:var(--w);height:var(--h);transform-style:preserve-3d}
+.live .book.mv{will-change:transform}
+.book>*{position:absolute;backface-visibility:hidden}
+.book img{inset:0;width:100%;height:100%;transform:translateZ(calc(var(--d)/2));border-radius:3px 5px 5px 3px}
+.book .back{inset:0;background:linear-gradient(100deg,rgba(0,0,0,.28),transparent 22% 80%,rgba(255,255,255,.1)),var(--k);transform:rotateY(180deg) translateZ(calc(var(--d)/2));display:grid;place-items:center;border-radius:5px 3px 3px 5px}
+.book .back .sk{position:static;width:62%;height:42%;aspect-ratio:auto}
+.book .in{inset:0;background:var(--k);filter:brightness(.6);transform:translateZ(calc(var(--d)/2 - 3px)) rotateY(180deg)}
+.book .spine,.book .pages{top:0;height:100%;width:var(--d);left:calc(50% - var(--d)/2)}
+.book .spine{background:linear-gradient(90deg,rgba(0,0,0,.5),rgba(255,255,255,.16) 38%,rgba(255,255,255,.05) 62%,rgba(0,0,0,.34)),var(--k);transform:rotateY(-90deg) translateZ(calc(var(--w)/2));border-radius:3px}
+.book .spine span{position:absolute;top:50%;left:50%;translate:-50% -50%;rotate:90deg;white-space:nowrap;font:700 calc(var(--d)*.66)/1 var(--disp);color:var(--sun)}
+/* the paper block sits a little inside the hard boards */
+.book .pages{top:1.4%;height:97.2%;width:calc(var(--d)*.84);left:calc(50% - var(--d)*.42);background:linear-gradient(90deg,rgba(60,35,15,.45),transparent 16% 84%,rgba(60,35,15,.45)),repeating-linear-gradient(90deg,#fffbea 0 2px,#d9cfae 2px 3px);transform:rotateY(90deg) translateZ(calc(var(--w)*.482))}
+.book .top,.book .bot{left:1%;width:97%;height:calc(var(--d)*.84);top:calc(50% - var(--d)*.42);background:linear-gradient(rgba(60,35,15,.45),transparent 16% 84%,rgba(60,35,15,.45)),repeating-linear-gradient(#fffbea 0 2px,#d9cfae 2px 3px)}
+.book .top{transform:rotateX(90deg) translateZ(calc(var(--h)*.486))}.book .bot{transform:rotateX(-90deg) translateZ(calc(var(--h)*.486))}
+.floor{position:absolute;z-index:3;left:67%;bottom:7svh;width:min(40vw,560px);height:50px;translate:-50% 0;background:radial-gradient(closest-side,rgba(20,8,4,.55),transparent);}
+#farm{--g:var(--teal)}#wild{--g:var(--red)}
+#farm .cow{width:52vw;right:-6vw;top:4svh;opacity:.32;z-index:1;}
+#farm .pig{width:30vw;right:-2vw;bottom:1svh;z-index:5;}
+#farm .sheep{width:21vw;left:30vw;bottom:1.5svh;z-index:2;opacity:.75;}
+#wild .mammoth{width:64vw;right:-14vw;top:2svh;opacity:.3;z-index:1;}
+#wild .deer{width:23vw;right:1vw;bottom:-1svh;z-index:5;}
+#wild .bear{width:19vw;left:29vw;bottom:1.5svh;z-index:2;opacity:.75;}
+@media(max-width:899px){.bk .copy{top:76px;width:auto;right:var(--gut);}.bk h2{font-size:clamp(50px,14.5vw,80px)}.bk .copy p{margin-top:12px;line-height:1.35}
+.book{--w:min(58vw,32svh);left:50%;top:69%}.floor{left:50%;width:80vw;bottom:5svh}
+#farm .cow,#wild .mammoth{width:120vw;top:42svh}#farm .pig{width:52vw;bottom:1svh}#farm .sheep{width:50vw;left:0;bottom:22svh}#wild .deer{width:38vw;bottom:0}#wild .bear{width:56vw;left:0;bottom:24svh}}
+</style>
+<section class="layer long bk" id="farm" data-lt data-name="First farmers" data-e="#8fc0c4,#4e96a8,#175a72">
+ <div class="stage"><div class="sink" style="position:absolute;inset:0;transform-style:flat;perspective:1700px">
+  <i class="sk cow"></i><i class="sk sheep"></i><div class="floor"></div>
+  <div class="book" style="--k:#35697f"><img src="images/site/blue.webp" alt="Cover of ZooArchaeology for Kids: The Neolithic Revolution"><div class="back"><i class="sk goat"></i></div><div class="spine"><span>ZOO-ARCHAEOLOGY FOR KIDS</span></div><div class="pages"></div><div class="top"></div><div class="bot"></div></div>
+  <i class="sk pig"></i>
+  <div class="copy"><p class="no">Book II</p><h2>The Neolithic Revolution</h2><p>People settle down, plant the first fields and start living with animals. Meet the sheep, goats, pigs and cows that changed everything, from the inside out.</p></div>
+ </div></div>
+</section>
+<section class="layer long bk" id="wild" data-lt data-name="Ice Age" data-e="#e3a33c,#c9622f,#7c2c17">
+ <div class="stage"><div class="sink" style="position:absolute;inset:0;perspective:1700px">
+  <i class="sk mammoth"></i><i class="sk bear"></i><div class="floor"></div>
+  <div class="book" style="--k:#80311c"><img src="images/site/red.webp" alt="Cover of ZooArchaeology for Kids: Hunter-Gatherers and Wild Species"><div class="back"><i class="sk antelope"></i></div><div class="spine"><span>ZOO-ARCHAEOLOGY FOR KIDS</span></div><div class="pages"></div><div class="top"></div><div class="bot"></div></div>
+  <i class="sk deer"></i>
+  <div class="copy"><p class="no">Book I</p><h2>Hunter-Gatherers and Wild Species</h2><p>Older ground. Before farms there were hunters, and animals nobody had tamed: Ice Age giants like the woolly mammoth, and herds of red deer.</p></div>
+ </div></div>
 </section>
 
-<!-- ================= WHY UNIQUE ================= -->
-<section id="why" class="band">
-  <div class="wrap">
-    <h2 class="sec-title" data-sc-in>WHY ARE MY BOOKS UNIQUE?</h2>
-    <div class="features" data-sc-in data-sc-stagger="90">
-      <div class="feature">
-        <div class="fimg"><img src="images/feat-science.jpg" alt="Deer skull and bones excavation illustration" loading="lazy"></div>
-        <div class="ftext">
-          <h4>A Unique Focus on Real Science</h4>
-          <p>The books uniquely introduces children to zooarchaeology, a specialized field that studies ancient animals and humans through the bones we found in the excavations.</p>
-        </div>
-      </div>
-      <div class="feature">
-        <div class="fimg"><img src="images/feat-authorship.jpg" alt="Dr. Namdar excavating ancient remains" loading="lazy"></div>
-        <div class="ftext">
-          <h4>Expert Authorship</h4>
-          <p>Written and designed by the Zooarchaeologist Dr. Linoy Namdar. The books benefits from her deep knowledge and passion for the subject. Her expertise ensures the content is accurate, educational, and presented in an age-appropriate manner.</p>
-        </div>
-      </div>
-      <div class="feature">
-        <div class="fimg"><img src="images/book-covers-both.jpg" alt="ZooArchaeology for Kids book series — Book I and Book II" loading="lazy"></div>
-        <div class="ftext">
-          <h4>Comprehensive Historical Scope</h4>
-          <p>The books delves into pivotal periods: Book 1: Hunter-gatherers and Wild Species explores prehistoric times.   Book 2: The Neolithic Revolution uncovers the significant transition to farming and animal domestication.</p>
-        </div>
-      </div>
-      <div class="feature">
-        <div class="fimg"><img src="images/feat-education.jpg" alt="Deer skeleton anatomical illustration" loading="lazy"></div>
-        <div class="ftext">
-          <h4>Expert-Vetted Education including anatomical atlas and activity pages</h4>
-          <p>Learn about the skeletal elements and the differences between carnivores, herbivores, omnivores. Including anatomical atlas and activity pages.</p>
-        </div>
-      </div>
-      <div class="feature">
-        <div class="fimg"><img src="images/feat-visuals.jpg" alt="Farm animals illustration" loading="lazy"></div>
-        <div class="ftext">
-          <h4>Engaging Visuals fit for ages 6-16</h4>
-          <p>The books' illustrations depict both complete skeletons and living animals. This allows children to easily connect ancient remains with the creatures they once were, making complex topics accessible and exciting.</p>
-        </div>
-      </div>
-      <div class="feature">
-        <div class="fimg"><img src="images/feat-gift.jpg" alt="Archaeological bookmark and postcard gift set" loading="lazy"></div>
-        <div class="ftext">
-          <h4>Includes a Special Gift Set</h4>
-          <p>Receive a unique archaeological bookmark and a beautiful postcard, both designed by Dr. Namdar.</p>
-        </div>
-      </div>
-    </div>
-  </div>
+<!-- ============ INSIDE ============ -->
+<style>
+#inside{--g:var(--sun)}
+#inside .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(30px,5vw,80px);align-items:center}
+#inside .print{width:112%;margin-left:-8%}
+#inside ul{list-style:none;padding:0;margin-top:34px;display:grid;gap:24px}
+#inside li{padding-left:52px;position:relative}
+#inside li i{position:absolute;left:0;top:4px;width:34px;height:34px;background:var(--red);-webkit-mask:var(--bone1) center/contain no-repeat;mask:var(--bone1) center/contain no-repeat;}
+@media(max-width:899px){#inside .wrap{grid-template-columns:minmax(0,1fr)}#inside .print{width:100%;margin:0}}
+</style>
+<section class="layer" id="inside" data-name="In the set" data-e="#6d2a17,#2b1610,#e3a33c">
+ <div class="sink"><div class="wrap">
+  <figure class="print"><img src="images/site/pack.webp" alt="The Hunter-Gatherers book peeking out of a navy school backpack with a water bottle"><figcaption>Fits in a school bag, ready for show and tell</figcaption></figure>
+  <div><h2>What’s in the set</h2>
+  <ul><li><i></i><h3>Two illustrated books</h3><p>Complete skeletons side by side with the living animals.</p></li>
+  <li><i></i><h3>An anatomical atlas</h3><p>Find each bone and learn its name.</p></li>
+  <li><i></i><h3>Activity pages</h3><p>Skeleton parts, and who ate what: carnivores, herbivores and omnivores.</p></li>
+  <li><i></i><h3>A small gift</h3><p>An archaeological bookmark and a postcard, both designed by Dr. Namdar.</p></li></ul></div>
+ </div></div>
 </section>
 
-<!-- ================= CONTACT (before museums) ================= -->
-<section class="band">
-  <div class="wrap">
-    <h2 class="sec-title" data-sc-in>Contact me to order the books now!</h2>
-    <div class="contact-cta">
-      <a class="mail-btn" href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=na.zooarch@gmail.com&amp;su=Book%20Order%20%E2%80%93%20ZooArchaeology%20for%20Kids&amp;body=Hi%20Dr.%20Namdar%2C%0A%0AI'd%20like%20to%20order%3A%0A-%20Book%20I%3A%20Hunter-Gatherers%20%26%20Wild%20Species%0A-%20Book%20II%3A%20The%20Neolithic%20Revolution%0A%0AShipping%20address%3A%0A%0AThank%20you!" target="_blank" rel="noopener" aria-label="Contact me by email">
-        <svg viewBox="0 0 24 24"><path d="M12 12.713l-11.985-9.713h23.97l-11.985 9.713zm0 2.574l-12-9.725v15.438h24v-15.438l-12 9.725z"/></svg>
-        Contact me
-      </a>
-    </div>
-    <p class="contact-email">or email <a href="mailto:na.zooarch@gmail.com">na.zooarch@gmail.com</a></p>
+<!-- ============ AUTHOR + REVIEWS ============ -->
+<style>
+#who{--g:var(--deep);color:var(--bone)}
+#who .top{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:24px clamp(30px,6vw,100px);align-items:end}
+.face{display:block;width:min(100%,clamp(280px,29vw,430px));height:auto;margin:0 0 20px -14px}
+.links{display:flex;flex-wrap:wrap;gap:4px 24px;margin-top:16px}.links a{padding:8px 0}
+.tags{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px;margin-top:clamp(50px,9vh,90px)}
+.tags blockquote{background:var(--b);color:var(--soil);padding:46px 22px 24px;border-radius:26px 26px 6px 6px;position:relative;display:flex;flex-direction:column;justify-content:space-between;gap:20px;box-shadow:0 18px 34px -12px rgba(0,0,0,.45)}
+.tags blockquote::before{content:"";position:absolute;top:16px;left:50%;width:18px;height:18px;margin-left:-9px;border-radius:50%;background:var(--deep)}
+.tags p{font:700 clamp(33.5px,2.68vw,41.54px)/1.12 var(--disp)}.tags cite{font-style:normal;font-weight:700}
+@media(max-width:899px){#who .top{grid-template-columns:minmax(0,1fr)}.tags{grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}.tags blockquote{padding-inline:16px}}
+</style>
+<section class="layer" id="who" data-lt data-name="The author" data-e="#e3a33c,#22708b,#185369">
+ <div class="sink"><div class="wrap">
+  <div class="top"><h2>Written by someone who digs for real</h2>
+  <div><img class="face" src="images/site/linoy.webp" alt="Dr. Linoy Namdar"><p>Dr. Linoy Namdar is an archaeologist specializing in zooarchaeology. She studies human-animal relations in the Southern Levant and Europe in prehistoric periods.</p>
+  <div class="links"><a href="https://www.instagram.com/dr.linoy_namdar_zooarch/">Instagram</a><a href="https://www.researchgate.net/profile/Linoy-Namdar">ResearchGate</a><a href="https://elte-hu.academia.edu/LinoyNamdar">Academia</a><a href="https://www.linkedin.com/in/linoy-namdar-phd-230707166/">LinkedIn</a></div></div></div>
+  <div class="tags">
+   <blockquote style="--b:#f1e78f;--r:-2.5deg;--y:60vh"><p>“They’re very informative but also cute and fun.”</p><cite>Atar</cite></blockquote>
+   <blockquote style="--b:#fffdf0;--r:1.5deg;--y:85vh"><p>“These books are an amazing gift.”</p><cite>Nadegda</cite></blockquote>
+   <blockquote style="--b:#e3a33c;--r:-1deg;--y:110vh"><p>“Beautifully illustrated and informative.”</p><cite>Sapir</cite></blockquote>
+   <blockquote style="--b:#a9d0d2;--r:2.5deg;--y:135vh"><p>“It arrived fast and was well received.”</p><cite>Alex</cite></blockquote>
   </div>
+ </div></div>
 </section>
 
-<!-- ================= MUSEUMS ================= -->
-<section class="band alt">
-  <div class="wrap">
-    <h2 class="sec-title" data-sc-in>also available in selected museum shops</h2>
-    <div class="museums">
-      <img data-sc-reveal="up" data-sc-reveal-at="0.08 0.6" src="images/museums-logos.jpg" alt="Available in museum shops: Haifa Museums Shops, National Maritime Museum, Haifa Museums, Steinhardt Museum of Natural History (Tel Aviv), and the Natural History Museum Vienna (Naturhistorisches Museum Wien)">
-    </div>
-  </div>
+<!-- ============ QUESTIONS ============ -->
+<style>
+#ask{--g:var(--ochre)}
+.askh{display:flex;align-items:flex-end;justify-content:space-between;gap:20px;margin-bottom:-28px}#ask .dog{position:relative;flex:none;width:clamp(104px,14vw,210px);z-index:1}
+#ask ol{list-style:none;margin:clamp(28px,5vh,50px) 0 0;padding:0}
+#ask li a{display:block;padding:.42em 0 .5em;font:700 clamp(34.84px,4.69vw,72.36px)/1.04 var(--disp);text-decoration:none;border-top:3px solid var(--soil);transition:transform .25s,color .25s}
+#ask li:last-child a{border-bottom:3px solid var(--soil)}#ask li a:hover{transform:translateX(18px);color:#7a2410}
+.shops{margin-top:clamp(50px,9vh,90px)}
+.shops ul{list-style:none;margin:20px 0 0;padding:clamp(20px,2.6vw,38px);background:#fff;border-radius:16px 12px 18px 11px;display:flex;align-items:center;justify-content:space-between;gap:26px 34px}
+.shops img{display:block;width:100%}.shops li.shops{margin:0}
+.shops li{flex:0 1 auto}.shops li.shops{width:168px}.shops li.maritime{width:112px}.shops li.haifa{width:236px}.shops li.steinhardt{width:92px}.shops li.nhm{width:190px}
+@media(max-width:899px){.shops ul{flex-wrap:wrap;justify-content:space-evenly}.shops li.shops{width:40%}.shops li.haifa{width:48%}.shops li.maritime{width:24%}.shops li.steinhardt{width:19%}.shops li.nhm{width:34%}}
+</style>
+<section class="layer" id="ask" data-name="Bone questions" data-e="#22708b,#f1e78f">
+ <div class="sink"><div class="wrap">
+  <div class="askh"><h2>Questions bones can answer</h2><i class="sk dog"></i></div>
+  <ol><li><a href="blog/cows-plow.html">Why did ancient farmers start using cows to plow fields?</a></li>
+  <li><a href="blog/animal-age.html">How do we know how old an animal was when it died?</a></li>
+  <li><a href="blog/cows-milk.html">Did ancient people know that cows could give milk?</a></li>
+  <li><a href="blog/earthquake.html">Which earthquake froze a goat herd in time?</a></li>
+  <li><a href="blog/bones-dinner.html">What did ancient people eat for dinner?</a></li></ol>
+  <div class="shops"><h3>Find the books in selected museum shops</h3><ul><li class="shops"><img src="images/site/l_shops.webp" alt="Haifa Museums Shops"></li><li class="maritime"><img src="images/site/l_maritime.webp" alt="National Maritime Museum"></li><li class="haifa"><img src="images/site/l_haifa.webp" alt="Haifa Museums"></li><li class="steinhardt"><img src="images/site/l_steinhardt.webp" alt="Steinhardt Museum of Natural History, Tel Aviv"></li><li class="nhm"><img src="images/site/l_nhm.webp" alt="Natural History Museum Vienna"></li></ul></div>
+ </div></div>
 </section>
 
-<!-- ================= REVIEWS ================= -->
-<section class="band">
-  <div class="wrap">
-    <h2 class="sec-title" data-sc-in>What Readers Say</h2>
-    <div class="reviews" data-sc-in data-sc-stagger="90">
-      <div class="review">
-        <div class="stars">★★★★★</div>
-        <div class="rtitle">Great books as gift</div>
-        <p>"I ordered these nice books as a present and it arrived fast and was well received. Recommended!"</p>
-        <span class="who">— Alex</span>
-      </div>
-      <div class="review">
-        <div class="stars">★★★★★</div>
-        <div class="rtitle">Absolutely amazing</div>
-        <p>"The books are beautifully illustrated and informative for children's and adults as one. The perfect gift for any archeology enthusiast. Quick delivery, very recommended."</p>
-        <span class="who">— Sapir</span>
-      </div>
-      <div class="review">
-        <div class="stars">★★★★★</div>
-        <div class="rtitle">Great books for curious kids!</div>
-        <p>"I got these books for my son, even though he's a bit young for them, I know he will LOVE them when he's a bit older. They're very informative but also cute and fun, perfect for kids who want to learn more about animals and their history!"</p>
-        <span class="who">— Atar</span>
-      </div>
-      <div class="review">
-        <div class="stars">★★★★★</div>
-        <div class="rtitle">Beautiful books</div>
-        <p>"These books are an amazing gift. I ordered it for my granddaughter, who loves archaeology. I had to buy another copy for my friend's grandsons, and they enjoy it a lot."</p>
-        <span class="who">— Nadegda</span>
-      </div>
-    </div>
-  </div>
+<!-- ============ ORDER ============ -->
+<style>
+#order{--g:var(--red);color:var(--bone);overflow-x:clip}
+#order .wrap{min-height:100svh;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:50px;align-items:center;padding-bottom:60px}
+#order h2{font-size:clamp(72px,10.6vw,170px);color:var(--sun)}#order p{margin:20px 0 28px}
+.pair{position:relative;height:min(76svh,52vw);perspective:1600px}
+.pair .book{--w:min(23vw,40svh,390px);top:50%}
+.pair .book:first-child{left:30%}.pair .book:last-child{left:68%;z-index:5}
+.pair .cast{inset:4% 0 0 3%;backface-visibility:visible;transform:translateZ(calc(var(--d)/-2 - 1px));box-shadow:16px 34px 60px 8px rgba(30,8,2,.7)}
+#order small{display:block;margin-top:20px;font-size:17px;max-width:32em}
+.faq{background:var(--soil);padding:clamp(34px,5vw,60px) var(--gut) 20px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2.4fr);gap:18px 50px}
+.faq details{border-bottom:1px solid rgba(255,253,240,.24)}
+.faq summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;align-items:center;gap:20px;min-height:48px;padding:8px 0;font-weight:700;font-size:18px;line-height:1.3}
+.faq summary::-webkit-details-marker{display:none}.faq summary::after{content:"+";font-size:26px;line-height:1;color:var(--sun);transition:transform .2s}.faq details[open] summary::after{transform:rotate(45deg)}
+#order .faq p{margin:0 0 16px;font-size:17px;max-width:44em}
+@media(max-width:899px){.faq{grid-template-columns:minmax(0,1fr)}}
+footer{padding:26px var(--gut) 34px;background:var(--soil);color:var(--bone);display:flex;flex-wrap:wrap;gap:8px 40px;justify-content:space-between;font-size:17px}
+@media(max-width:899px){#order .wrap{grid-template-columns:minmax(0,1fr);gap:20px}.pair{height:86vw;order:-1}.pair .book{--w:44vw}}
+</style>
+<section class="layer" id="order" data-lt data-name="Order" data-e="#f1e78f,#e3a33c,#7c2c17">
+ <div class="wrap">
+  <div><h2>Take the dig home</h2><p>Both books, the atlas, the activity pages and the gift: €40 for the set.</p>
+  <a class="btn" href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=na.zooarch@gmail.com&amp;su=Book%20Order%20%E2%80%93%20ZooArchaeology%20for%20Kids">Order by email</a>
+  <small>Or write to <a href="mailto:na.zooarch@gmail.com">na.zooarch@gmail.com</a>.</small></div>
+  <div class="pair"><div class="book" style="--k:#35697f"><div class="cast"></div><img src="images/site/blue.webp" alt="The Neolithic Revolution"><div class="spine"><span>ZOO-ARCHAEOLOGY FOR KIDS</span></div><div class="pages"></div><div class="top"></div><div class="bot"></div></div><div class="book" style="--k:#80311c"><div class="cast"></div><img src="images/site/red.webp" alt="Hunter-Gatherers and Wild Species"><div class="spine"><span>ZOO-ARCHAEOLOGY FOR KIDS</span></div><div class="pages"></div><div class="top"></div><div class="bot"></div></div></div>
+ </div>
+ <div class="faq" id="faq"><h3>Frequently asked questions</h3><div><details><summary>What is ZooArchaeology for Kids?</summary><p>A children’s book series about zooarchaeology: the study of ancient humans and animals through the bones found in excavations.</p></details><details><summary>What age are the books for?</summary><p>Ages 6 to 16. The illustrations, anatomical atlases and activity pages also suit classrooms and homeschooling.</p></details><details><summary>What do the books cover?</summary><p>Book I covers prehistoric times and Ice Age animals. Book II covers the move to farming and the domestication of animals.</p></details><details><summary>Who wrote the books?</summary><p>Dr. Linoy Namdar, a zooarchaeologist, wrote and designed both books.</p></details><details><summary>How can I order?</summary><p>Email na.zooarch@gmail.com, or pick up the books in selected museum shops.</p></details><details><summary>Do you sell to museum shops, zoos and bookstores?</summary><p>Yes. The series retails at €40. Wholesale is up to 50% off, with a minimum of 20 copies per series. Consignment is for at least 1 year, with 40% of sales going to the shop. International shipping is covered.</p></details></div></div>
+ <footer><span>© 2025 N.A Publishing</span><span><span style="white-space:nowrap">Book I: ISBN 978-965-596-527-8</span><br><span style="white-space:nowrap">Book II: ISBN 978-965-596-528-5</span></span></footer>
 </section>
+</main>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What is ZooArchaeology for Kids?", "acceptedAnswer": {"@type": "Answer", "text": "A children’s book series about zooarchaeology: the study of ancient humans and animals through the bones found in excavations."}}, {"@type": "Question", "name": "What age are the books for?", "acceptedAnswer": {"@type": "Answer", "text": "Ages 6 to 16. The illustrations, anatomical atlases and activity pages also suit classrooms and homeschooling."}}, {"@type": "Question", "name": "What do the books cover?", "acceptedAnswer": {"@type": "Answer", "text": "Book I covers prehistoric times and Ice Age animals. Book II covers the move to farming and the domestication of animals."}}, {"@type": "Question", "name": "Who wrote the books?", "acceptedAnswer": {"@type": "Answer", "text": "Dr. Linoy Namdar, a zooarchaeologist, wrote and designed both books."}}, {"@type": "Question", "name": "How can I order?", "acceptedAnswer": {"@type": "Answer", "text": "Email na.zooarch@gmail.com, or pick up the books in selected museum shops."}}, {"@type": "Question", "name": "Do you sell to museum shops, zoos and bookstores?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. The series retails at €40. Wholesale is up to 50% off, with a minimum of 20 copies per series. Consignment is for at least 1 year, with 40% of sales going to the shop. International shipping is covered."}}]}</script>
+<nav class="core" id="core" aria-label="Dig depth"></nav>
 
-
-<!-- ================= BLOG ================= -->
-<section id="blog" class="band">
-  <div class="wrap">
-    <h2 class="sec-title" data-sc-in>academic articles for kids</h2>
-    <div class="blog-grid" data-sc-in data-sc-stagger="80">
-      <a class="blog-card" href="blog/cows-plow.html" target="_blank" rel="noopener">
-        <div class="bg" style="background-image:url('images/blog-cows-plow.jpg')"></div>
-        <div class="btitle">Why Did Ancient Farmers Start Using Cows to Plow Fields?</div>
-      </a>
-      <a class="blog-card" href="blog/animal-age.html" target="_blank" rel="noopener">
-        <div class="bg" style="background-image:url('images/blog-animal-age.jpg')"></div>
-        <div class="btitle">How Do Zooarchaeologists Know How Old an Animal Was When It Died?</div>
-      </a>
-      <a class="blog-card" href="blog/cows-milk.html" target="_blank" rel="noopener">
-        <div class="bg" style="background-image:url('images/blog-cows-milk.jpg')"></div>
-        <div class="btitle">Did Ancient People Know That Cows Could Give Milk?</div>
-      </a>
-      <a class="blog-card" href="blog/earthquake.html" target="_blank" rel="noopener">
-        <div class="bg" style="background-image:url('images/blog-earthquake.jpg')"></div>
-        <div class="btitle">The Earthquake That Froze a Goat Herd in Time</div>
-      </a>
-      <a class="blog-card" href="blog/bones-dinner.html" target="_blank" rel="noopener">
-        <div class="bg" style="background-image:url('images/blog-bones-dinner.jpg')"></div>
-        <div class="btitle">What Do Ancient Bones Tell Us About What People Ate for Dinner?</div>
-      </a>
-    </div>
-  </div>
-</section>
-
-<!-- ================= FAQ ================= -->
-<section id="faq" class="band alt">
-  <div class="wrap">
-    <h2 class="sec-title" data-sc-in>Frequently Asked Questions</h2>
-    <div class="faq" data-sc-in data-sc-stagger="70">
-      <details>
-        <summary>What is ZooArchaeology for Kids?</summary>
-        <p class="fa">ZooArchaeology for Kids is a children's book series that introduces young readers ages 6–16 to zooarchaeology — the study of ancient humans and animals through the bones found in archaeological excavations.</p>
-      </details>
-      <details>
-        <summary>What age are the books for?</summary>
-        <p class="fa">The books are designed for curious children ages 6–16, with vivid illustrations, anatomical atlases, and activity pages that make real science accessible and fun — a great fit for classrooms and a homeschool archaeology curriculum.</p>
-      </details>
-      <details>
-        <summary>What do the books cover?</summary>
-        <p class="fa">Book I: Hunter-Gatherers and Wild Species explores prehistoric times and Ice Age animals. Book II: The Neolithic Revolution uncovers the transition to farming and animal domestication.</p>
-      </details>
-      <details>
-        <summary>Who wrote the books?</summary>
-        <p class="fa">The books were written and designed by Dr. Linoy Namdar, a real zooarchaeologist and research fellow at Eötvös Loránd University (ELTE), Hungary.</p>
-      </details>
-      <details>
-        <summary>How can I order the books?</summary>
-        <p class="fa">You can order directly by email at na.zooarch@gmail.com using the "Contact me" button on this page. The books are also available in selected museum shops.</p>
-      </details>
-      <details>
-        <summary>Do you sell to museum shops, zoos &amp; bookstores? (Wholesale &amp; consignment)</summary>
-        <p class="fa">Yes! I welcome natural history museums, archaeology museums, zoos, and bookstores. The two books are sold as a series for &euro;40 retail, with the following trade terms:</p>
-        <ul class="fa" style="margin:10px 0 0;padding-left:20px;line-height:1.9">
-          <li><strong>Retail price (series of both books):</strong> &euro;40</li>
-          <li><strong>Wholesale:</strong> up to 50% off retail</li>
-          <li><strong>Consignment</strong> (minimum 1 year): 40% of sales to the museum/shop</li>
-          <li><strong>Minimum order:</strong> 20 copies per series</li>
-          <li><strong>Shipping:</strong> I cover all international shipping</li>
-        </ul>
-        <p class="fa" style="margin-top:12px"><strong>ISBN numbers for ordering:</strong><br>
-          Book I — Hunter-Gatherers and Wild Species: <strong>978-965-596-527-8</strong><br>
-          Book II — The Neolithic Revolution: <strong>978-965-596-528-5</strong></p>
-        <p class="fa" style="margin-top:12px">To order for your shop, email <a href="mailto:na.zooarch@gmail.com">na.zooarch@gmail.com</a> or use the "Contact me" button above.</p>
-      </details>
-    </div>
-  </div>
-</section>
-<script type="application/ld+json">
+<script>
 {
-  "@context": "https://schema.org",
-  "@type": "FAQPage",
-  "mainEntity": [
-    {"@type":"Question","name":"What is ZooArchaeology for Kids?","acceptedAnswer":{"@type":"Answer","text":"ZooArchaeology for Kids is a children's book series that introduces young readers ages 6–16 to zooarchaeology — the study of ancient humans and animals through the bones found in archaeological excavations."}},
-    {"@type":"Question","name":"What age are the books for?","acceptedAnswer":{"@type":"Answer","text":"The books are designed for curious children ages 6–16, with vivid illustrations, anatomical atlases, and activity pages that make real science accessible and fun — a great fit for classrooms and a homeschool archaeology curriculum."}},
-    {"@type":"Question","name":"What do the books cover?","acceptedAnswer":{"@type":"Answer","text":"Book I: Hunter-Gatherers and Wild Species explores prehistoric times and Ice Age animals. Book II: The Neolithic Revolution uncovers the transition to farming and animal domestication."}},
-    {"@type":"Question","name":"Who wrote the books?","acceptedAnswer":{"@type":"Answer","text":"The books were written and designed by Dr. Linoy Namdar, a real zooarchaeologist and research fellow at Eötvös Loránd University (ELTE), Hungary."}},
-    {"@type":"Question","name":"How can I order the books?","acceptedAnswer":{"@type":"Answer","text":"You can order directly by email at na.zooarch@gmail.com using the Contact me button on this page. The books are also available in selected museum shops."}},
-    {"@type":"Question","name":"Do you sell to museum shops, zoos and bookstores? (Wholesale and consignment)","acceptedAnswer":{"@type":"Answer","text":"Yes. Natural history museums, archaeology museums, zoos, and bookstores are welcome. The two books are sold as a series for €40 retail. Trade terms: Wholesale up to 50% off retail; Consignment (minimum 1 year) 40% of sales to the museum/shop; Minimum order 20 copies per series; international shipping is covered. ISBN numbers for ordering: Book I — Hunter-Gatherers and Wild Species 978-965-596-527-8; Book II — The Neolithic Revolution 978-965-596-528-5. To order for your shop, email na.zooarch@gmail.com."}}
-  ]
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)],root=document.documentElement;
+const calm=matchMedia('(prefers-reduced-motion:reduce)').matches,clamp=(v,a=0,b=1)=>Math.min(b,Math.max(a,v));
+const L=$$('.layer');
+// title letters, each a little crooked like on the covers
+let n=0;const tilt=[-3,2,-1,3,-2,1,-3,2,-1,3,-2];
+$$('.title .a,.title .b').forEach(e=>e.innerHTML=[...e.textContent].map(c=>`<i style="--n:${n};--r:${tilt[n++%11]}deg">${c===' '?'&nbsp;':c}</i>`).join(''));
+const lit=$('.lit');lit.innerHTML=lit.textContent.split(' ').map(w=>`<span>${w}</span>`).join(' ');const words=[...lit.children];
+// torn soil edges: several strata per layer, so each arrival is a stack
+let seed=7;const rnd=()=>(seed=seed*16807%2147483647)/2147483647;
+const EW=innerWidth<700?720:1440,EK=EW<1440?.62:1;
+const edge=(c,h,i)=>{h=Math.round(h*EK)+(EK<1?12:0);let d=`M0 ${20+rnd()*22}`,x=0;while(x<EW){const w=34+rnd()*96;x+=w;d+=`Q${(x-w*.5).toFixed()} ${(rnd()*46).toFixed()} ${x.toFixed()} ${(8+rnd()*34).toFixed()}`}
+ return `<svg viewBox="0 0 ${EW} ${h}" preserveAspectRatio="none" style="height:${h}px" aria-hidden="true"><path fill="${c}" d="${d}V${h}H0z"/></svg>`};
+L.forEach((s,i)=>{s.style.zIndex=i+1;if(i){const c=(s.dataset.e||'').split(',').filter(Boolean),g=getComputedStyle(s).backgroundColor;
+ const e=document.createElement('div');e.className='edges';e.innerHTML=c.map((k,j)=>edge(k,56+(c.length-j)*44,j)).join('')+edge(g,56,9);s.prepend(e)}
+ if(!s.querySelector('.shade')&&i<L.length-1){const d=document.createElement('div');d.className='shade';(s.querySelector('.stage')||s).append(d)}});
+// depth core
+const core=$('#core');core.innerHTML=L.map(s=>`<a href="#${s.id}" style="--g:${getComputedStyle(s).backgroundColor}"><span>${s.dataset.name}</span></a>`).join('')+'<b></b>';const mark=core.lastChild;
+const WI=L.findIndex(s=>s.id==='what'),hero=$('#hero');let vh,H=[],S=[],vw,small,mid;
+const probe=document.createElement('div');probe.id='probe';document.body.append(probe);
+// vh is the *small* viewport height: it does not change when a phone's address bar slides away
+const measure=()=>{vh=probe.offsetHeight;vw=innerWidth;small=vw<700;mid=vw<900;H=L.map(s=>s.offsetHeight);let a=0;S=H.map(h=>(a+=h)-h);if(!calm)L.forEach((s,i)=>s.style.top=Math.min(0,vh-H[i])+'px')};
+if(!calm)root.classList.add('js');else root.classList.add('calm'),$$('.long,#hero').forEach(s=>s.style.height='100svh');
+measure();
+// ---- everything that moves: [selector, (i arriving, p pinned progress, o being buried) => [transform, opacity]] ----
+let mx=0,my=0,tx=0,ty=0;
+const X=(v,u='vw')=>v.toFixed(3)+u,Y=v=>(v*vh/100).toFixed(2)+'px',T=(x,y=0,z)=>`translate3d(${x},${y},0)`,sc=v=>` scale(${v.toFixed(4)})`,rot=v=>` rotate(${v.toFixed(3)}deg)`,px=v=>v.toFixed(2)+'px';
+const cube=(x,y,z)=>` rotateX(${x.toFixed(3)}deg) rotateY(${y.toFixed(3)}deg) rotateZ(${z.toFixed(3)}deg)`;
+const book=(i,p)=>{const t=clamp((i-.45)*.6+p*1.5);return[`translate(-50%,-50%) translateY(${Y((1-t)*70)})`+cube((1-t)*40-t*7-my*7,-196+t*214+p*12+mx*12,(1-t)*-18+t*2)]};
+const copy=(i,p)=>{const q=clamp((i-.3)*2);return[(mid?'':'translateY(-50%) ')+T(0,Y((1-q)*(mid?20:26))),q]};
+const walk=(a,b)=>(i,p)=>[T(X(a+p*b))];
+const moves={
+ '*':[['.stage>.sink',(i,p,o)=>[T(0,Y(o*-9))+sc(1-o*.05)]],['.shade',(i,p,o)=>[null,o*.62]],['.edges svg',i=>[`scaleY(${(.15+.85*Math.min(1,i*2.2)).toFixed(4)})`]]],
+ top:[['.film',(i,p)=>[small?'none':sc(1+p*.12)]],['.mound',(i,p)=>[T(0,Y(p*-6))]]],
+ hero:[['.title',(i,p)=>[T(0,Y(p*-1.5))+sc(1+p*.02)]],
+ 
+  ['.mammoth',(i,p)=>[T(px((small?24-p*20:14-p*20)*vw/100-mx*26),Y(-p*3))]],['.cow',(i,p)=>[T(px((small?-20+p*16:-8+p*14)*vw/100+mx*20),Y(-p*3))+' scaleX(-1)']],
+  ['.ff',(i,p)=>[T(px(mx*24),Y(p*-5))]],['.fb',(i,p)=>[T(px(mx*8),Y(p*-3))]],
+  ['.mound:not(.back)',(i,p)=>[T(px(mx*24),Y(p*-5))]],['.mound.back',(i,p)=>[T(px(mx*8),Y(-4-p*3))]]],
+ what:[['.print',i=>[T(0,Y((1-i)*50))+rot(16-i*13)]]],
+ farm:[['.stage>.sink>.cow',walk(30,-52)],['.pig',walk(46,-62)],['.stage>.sink>.sheep',walk(-70,82)],['.book',book],['.copy',copy],['.floor',(i,p)=>[null,clamp((i-.45)*.6+p*1.5)]]],
+ wild:[['.mammoth',walk(34,-56)],['.stage>.sink>.deer',walk(40,-44)],['.bear',walk(-80,92)],['.book',book],['.copy',copy],['.floor',(i,p)=>[null,clamp((i-.45)*.6+p*1.5)]]],
+ inside:[['.print',i=>[T(X((1-i)*(small?-10:-40)))+rot(-14+i*11)]],['li i',i=>[rot(i*320-320)]]],
+ who:[['blockquote',(i,p,o,n)=>[T(0,Y((1-i)*(small?14+n*8:60+n*25)))+rot([-2.5,1.5,-1,2.5][n])]]],
+ order:[['.book:first-child',i=>['translate(-50%,-50%) '+T(X((1-i)*46,'%'))+cube(-10-my*5,24+mx*9+(1-i)*50,-i*9)]],['.book:last-child',i=>['translate(-50%,-46%) '+T(X((1-i)*-26,'%'))+cube(-10-my*5,20+mx*9-(1-i)*40,i*6)]]]};
+const items=L.map(s=>[...(moves[s.id]||[]),...moves['*']].flatMap(([q,f])=>[...s.querySelectorAll(q)].map((e,n)=>{e.classList.add('mv');return{e,f,n,t:'',o:''}})));
+const draw=(k,i,p,o)=>{for(const m of items[k]){const[t,a]=m.f(i,p,o,m.n);if(t!=null&&t!==m.t)m.e.style.transform=m.t=t;if(a!=null&&(a=>a!==m.o)(a.toFixed(3)))m.e.style.opacity=m.o=a.toFixed(3)}};
+// sticky layers confuse native #anchors, so compute the target
+document.addEventListener('click',e=>{const a=e.target.closest('a[href^="#"]');if(!a)return;const i=L.findIndex(s=>'#'+s.id===a.getAttribute('href'));if(i<0)return;e.preventDefault();
+ const pinned=L[i].querySelector('.stage')&&i?(H[i]-vh)*.6:0;scrollTo({top:S[i]+pinned,behavior:calm?'auto':'smooth'});});
+const bar=$('#bar');let was='';
+const chrome=y=>{let c=0;S.forEach((s,i)=>{if(y+34>=s)c=i});const k=('lt'in L[c].dataset)+'|'+(y>vh*.9);if(k!==was){was=k;bar.classList.toggle('lt','lt'in L[c].dataset);bar.classList.toggle('deep',y>vh*.9)}mark.style.transform=`translateY(${((c+clamp((y-S[c])/H[c]))*46).toFixed(1)}px)`};
+let y=scrollY,raf=0,then=0,lit0=-1,keys=false;
+addEventListener('keydown',e=>{if(e.key==='Tab'&&!keys){keys=true;go()}});
+function frame(now){raf=0;const dt=Math.min(50,now-then||16);then=now;const t=scrollY;y+=(t-y)*(1-Math.exp(-dt/75));if(Math.abs(t-y)<.3)y=t;const m=1-Math.exp(-dt/190);mx+=(tx-mx)*m;my+=(ty-my)*m;if(Math.abs(tx-mx)+Math.abs(ty-my)<.004){mx=tx;my=ty}
+ L.forEach((s,k)=>{const a=S[k]-vh,b=k<L.length-1?S[k+1]:1e9,on=y>a-vh*.35&&y<b+vh*.05;if(on!==s.on){s.on=on;s.classList.toggle('live',on)}const g=!keys&&k<L.length-1&&Math.min(t,y)>b+vh*.15;if(g!==s.gone){s.gone=g;s.classList.toggle('gone',g)}if(!on)return;
+  const h=Math.min(vh,H[k]);draw(k,k?clamp((y-a)/vh):1,H[k]>vh+4?clamp((y-S[k])/(H[k]-vh)):0,k<L.length-1?clamp((y+h-S[k+1])/h):0)});
+ const q=Math.ceil(clamp((y-S[WI]+vh*.62)/(vh*.6))*words.length);if(q!==lit0){lit0=q;words.forEach((w,i)=>w.classList.toggle('on',i<q))}
+ if(y>S[1]-vh*.7&&!hero.on2){hero.on2=1;hero.classList.add('seen')}
+ chrome(t);film(t);if(y!==t||mx!==tx||my!==ty)go()}
+const go=()=>{calm||raf||(raf=requestAnimationFrame(frame))};
+// ---- opening video: starts by itself, muted, looping. The poster shows until the first picture is there.
+// To use your own file instead of YouTube, write its path in data-mp4 on #film.
+const fm=$('#film');let fr=null,vd=null,playing=true;const show=()=>fm.classList.add('on');
+const tell=func=>fr?.contentWindow?.postMessage(JSON.stringify({event:'command',func,args:[]}),'*');
+const play=()=>{vd?vd.play().catch(()=>{}):tell('playVideo')};
+if(fm.dataset.mp4){vd=document.createElement('video');Object.assign(vd,{muted:true,loop:true,playsInline:true,autoplay:true,preload:'auto',src:fm.dataset.mp4});vd.setAttribute('muted','');vd.addEventListener('playing',show);fm.prepend(vd);play()}
+else if(location.protocol.startsWith('http')){const id=fm.dataset.yt;let blocked=false,seen=false;
+ addEventListener('securitypolicyviolation',e=>{if(/youtube/.test(e.blockedURI)){blocked=true;fr?.remove();fr=null}});
+ fr=document.createElement('iframe');fr.title='ZooArchaeology for Kids video';fr.allow='autoplay; encrypted-media; picture-in-picture';fr.referrerPolicy='strict-origin-when-cross-origin';fr.tabIndex=-1;
+ fr.src=`https://www.youtube.com/embed/${id}?autoplay=1&mute=1&playsinline=1&loop=1&playlist=${id}&controls=0&rel=0&modestbranding=1&enablejsapi=1&origin=${encodeURIComponent(location.origin)}`;
+ addEventListener('message',e=>{if(!fr||e.source!==fr.contentWindow||!/^https:\/\/www\.youtube(-nocookie)?\.com$/.test(e.origin))return;let d;try{d=JSON.parse(e.data)}catch{return}
+  if(!seen){seen=true;tell('mute');if(playing)tell('playVideo')}if((d.event==='onStateChange'?d.info:d.info?.playerState)===1)show()});
+ fr.addEventListener('load',()=>{let k=0;const hi=setInterval(()=>{if(!fr||seen||++k>40)return clearInterval(hi);fr.contentWindow.postMessage(JSON.stringify({event:'listening',id:1,channel:'widget'}),'*')},250);
+  setTimeout(()=>{if(fr&&!blocked)show()},5000)});
+ fm.prepend(fr)}
+// a phone in battery saver may refuse autoplay: the first touch anywhere starts it
+for(const e of['touchend','click','keydown'])addEventListener(e,()=>{if(playing&&!fm.classList.contains('on'))play()},{passive:true});
+const film=t=>{const on=t<S[1]+40;if(on!==playing){playing=on;on?play():vd?vd.pause():tell('pauseVideo')}};
+if(calm){L.forEach((s,i)=>draw(i,1,s.classList.contains('bk')?.62:0,0)),$$('.edges svg').forEach(e=>e.style.transform='');words.forEach(w=>w.classList.add('on'));addEventListener('scroll',()=>chrome(scrollY),{passive:true});chrome(scrollY)}
+else{addEventListener('scroll',go,{passive:true});addEventListener('pointermove',e=>{if(e.pointerType==='mouse'){tx=e.clientX/innerWidth*2-1;ty=e.clientY/innerHeight*2-1;go()}},{passive:true});go()}
+let ow=innerWidth,op=vh;const re=()=>{const w=innerWidth,p=probe.offsetHeight,c=w!==ow||p!==op;ow=w;op=p;measure();go()};
+addEventListener('resize',()=>{if(innerWidth!==ow||probe.offsetHeight!==op)re()});if('ResizeObserver'in window){const ro=new ResizeObserver(()=>{if(L.some((s,i)=>s.offsetHeight!==H[i]))re()});L.forEach(s=>ro.observe(s))}
+// decode the big pictures up front so none of them stalls the scroll on first sight
+addEventListener('load',()=>document.querySelectorAll('img').forEach(i=>i.decode?.().catch(()=>{})));
+addEventListener('load',re);document.fonts?.ready.then(re);
 }
+{const m={contact:'order',books:'farm',about:'who',blog:'ask',inside:'inside',why:'inside'}[location.hash.slice(1)];if(m)addEventListener('load',()=>setTimeout(()=>document.querySelector(`#core a[href="#${m}"]`)?.click(),300))}
 </script>
-
-<!-- ================= CONTACT / ORDER (after FAQ) ================= -->
-<section id="contact" class="band alt">
-  <div class="wrap">
-    <h2 class="sec-title" data-sc-in>Contact me to order the books now!</h2>
-    <div class="contact-cta">
-      <a class="mail-btn" href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=na.zooarch@gmail.com&amp;su=Book%20Order%20%E2%80%93%20ZooArchaeology%20for%20Kids&amp;body=Hi%20Dr.%20Namdar%2C%0A%0AI'd%20like%20to%20order%3A%0A-%20Book%20I%3A%20Hunter-Gatherers%20%26%20Wild%20Species%0A-%20Book%20II%3A%20The%20Neolithic%20Revolution%0A%0AShipping%20address%3A%0A%0AThank%20you!" target="_blank" rel="noopener" aria-label="Contact me by email">
-        <svg viewBox="0 0 24 24"><path d="M12 12.713l-11.985-9.713h23.97l-11.985 9.713zm0 2.574l-12-9.725v15.438h24v-15.438l-12 9.725z"/></svg>
-        Contact me
-      </a>
-    </div>
-    <p class="contact-email">or email <a href="mailto:na.zooarch@gmail.com">na.zooarch@gmail.com</a></p>
-  </div>
-</section>
-
-<!-- ================= FOOTER ================= -->
-<footer>
-  <div class="socials">
-    <a href="https://www.instagram.com/dr.linoy_namdar_zooarch/" target="_blank" rel="noopener" aria-label="Instagram">
-      <svg viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg>
-    </a>
-    <a href="https://www.linkedin.com/in/linoy-namdar-phd-230707166/" target="_blank" rel="noopener" aria-label="LinkedIn">
-      <svg viewBox="0 0 24 24"><path d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z"/></svg>
-    </a>
-    <a href="https://elte-hu.academia.edu/LinoyNamdar" target="_blank" rel="noopener" aria-label="Academia.edu profile">
-      <svg viewBox="0 0 24 24"><path d="M22.033 21.18L13.77.459H7.869l1.049 2.623L1.836 21.18C1.574 22.098.787 22.23 0 22.361v1.18h6.82v-1.18C4.984 22.23 3.934 21.967 4.721 20c.131-.131.656-1.574 1.311-3.41h8.393l1.18 3.016c.131.525.262.918.262 1.311 0 1.049-.918 1.443-2.623 1.443v1.18H24v-1.18c-.918-.13-1.705-.393-1.967-1.18zM6.82 14.361a363.303 363.303 0 0 0 3.279-8.525l3.41 8.525H6.82z"/></svg>
-    </a>
-    <a href="https://www.researchgate.net/profile/Linoy-Namdar" target="_blank" rel="noopener" aria-label="ResearchGate profile">
-      <svg viewBox="0 0 24 24"><path d="M19.586 0c-.818 0-1.508.19-2.073.565-.563.377-.97.936-1.213 1.68a3.193 3.193 0 0 0-.112.437 8.365 8.365 0 0 0-.078.53 9 9 0 0 0-.05.727c-.01.282-.013.621-.013 1.016a31.121 31.123 0 0 0 .014 1.017 9 9 0 0 0 .05.727 7.946 7.946 0 0 0 .077.53h-.005a3.334 3.334 0 0 0 .113.438c.245.743.65 1.303 1.214 1.68.565.376 1.256.564 2.075.564.8 0 1.536-.213 2.105-.603.57-.39.94-.916 1.175-1.65.076-.235.135-.558.177-.93a10.9 10.9 0 0 0 .043-1.207v-.82c0-.095-.047-.142-.14-.142h-3.064c-.094 0-.14.047-.14.141v.956c0 .094.046.14.14.14h1.666c.056 0 .084.03.084.086 0 .36 0 .62-.036.865-.038.244-.1.447-.147.606-.108.385-.348.664-.638.876-.29.212-.738.35-1.227.35-.545 0-.901-.15-1.21-.353-.306-.203-.517-.454-.67-.915a3.136 3.136 0 0 1-.147-.762 17.366 17.367 0 0 1-.034-.656c-.01-.26-.014-.572-.014-.939a26.401 26.403 0 0 1 .014-.938 15.821 15.822 0 0 1 .035-.656 3.19 3.19 0 0 1 .148-.76 1.89 1.89 0 0 1 .742-1.01c.344-.244.593-.352 1.137-.352.508 0 .815.096 1.144.303.33.207.528.492.764.925.047.094.111.118.198.07l1.044-.43c.075-.048.09-.115.042-.199a3.549 3.549 0 0 0-.466-.742 3 3 0 0 0-.679-.607 3.313 3.313 0 0 0-.903-.41A4.068 4.068 0 0 0 19.586 0zM8.217 5.836c-1.69 0-3.036.086-4.297.086-1.146 0-2.291 0-3.007-.029v.831l1.088.2c.744.144 1.174.488 1.174 2.264v11.288c0 1.777-.43 2.12-1.174 2.263l-1.088.2v.832c.773-.029 2.12-.086 3.465-.086 1.29 0 2.951.057 3.667.086v-.831l-1.49-.2c-.773-.115-1.174-.487-1.174-2.264v-4.784c.688.057 1.29.057 2.206.057 1.748 3.123 3.41 5.472 4.355 6.56.86 1.032 2.177 1.691 3.839 1.691.487 0 1.003-.086 1.318-.23v-.744c-1.031 0-2.063-.716-2.808-1.518-1.26-1.376-2.95-3.582-4.355-6.074 2.32-.545 4.04-2.722 4.04-4.9 0-3.208-2.492-4.698-5.758-4.698zm-.515 1.29c2.406 0 3.839 1.26 3.839 3.552 0 2.263-1.547 3.782-4.097 3.782-.974 0-1.404-.03-2.063-.086v-7.19c.66-.059 1.547-.059 2.32-.059z"/></svg>
-    </a>
-    <a href="https://momentummsca.mta.hu/fellows1/linoy-namdar" target="_blank" rel="noopener" aria-label="MSCA – Marie Skłodowska-Curie Fellowship profile">
-      <svg viewBox="0 0 24 24"><path d="M12 3L1 9l11 6 9-4.91V17h2V9L12 3zM5 13.18v4L12 21l7-3.82v-4L12 17l-7-3.82z"/></svg>
-    </a>
-  </div>
-  <p class="copy">© 2025 by N.A PUBLISHING</p>
-</footer>
-
-<!-- ================= FLOATING CONTACT POPUP ================= -->
-<div class="contact-popup" id="contactPopup">
-  <a class="cp-main" href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=na.zooarch@gmail.com&amp;su=ZooArchaeology%20for%20Kids%20%E2%80%93%20Inquiry" target="_blank" rel="noopener" aria-label="Contact me by email">
-    <svg viewBox="0 0 24 24"><path d="M12 12.713l-11.985-9.713h23.97l-11.985 9.713zm0 2.574l-12-9.725v15.438h24v-15.438l-12 9.725z"/></svg>
-    Contact me
-  </a>
-  <button class="cp-close" aria-label="Close" onclick="document.getElementById('contactPopup').style.display='none'">×</button>
-</div>
-
-<script>
-(function(){
-  var track=document.getElementById('carouselTrack');
-  if(!track) return;
-  var slides=track.children;
-  var dotsWrap=document.getElementById('carouselDots');
-  function step(){ return slides[0].getBoundingClientRect().width + 18; }
-  window.slideCarousel=function(dir){ track.scrollBy({left:dir*step(),behavior:'smooth'}); };
-  for(var i=0;i<slides.length;i++){
-    (function(idx){
-      var b=document.createElement('button');
-      if(idx===0) b.className='active';
-      b.setAttribute('aria-label','Go to image '+(idx+1));
-      b.addEventListener('click',function(){ track.scrollTo({left:idx*step(),behavior:'smooth'}); });
-      dotsWrap.appendChild(b);
-    })(i);
-  }
-  var t;
-  track.addEventListener('scroll',function(){
-    clearTimeout(t);
-    t=setTimeout(function(){
-      var idx=Math.round(track.scrollLeft/step());
-      var ds=dotsWrap.children;
-      for(var i=0;i<ds.length;i++) ds[i].className=(i===idx?'active':'');
-    },60);
-  });
-})();
-</script>
-
-<script src="scrollcraft.js"></script>
-<script>
-  if(window.ScrollCraft) ScrollCraft.mount(document.body);
-  (function(){
-    var sec=document.getElementById('heroVideo');
-    var fr=document.getElementById('heroVideoFrame');
-    var nav=document.querySelector('header.nav');
-    function yt(func){ try{ fr.contentWindow.postMessage(JSON.stringify({event:'command',func:func,args:[]}),'*'); }catch(e){} }
-    var soundOn=false;
-    function setMuted(m){ sec.classList.toggle('is-muted', m); }
-    // click the video to toggle sound
-    document.getElementById('heroVideoTap').addEventListener('click',function(){
-      soundOn=!soundOn; if(soundOn){ yt('unMute'); yt('playVideo'); } else { yt('mute'); } setMuted(!soundOn);
-    });
-    // autoplay, and mute+pause when the video scrolls out of view; resume (muted) when back
-    if('IntersectionObserver' in window){
-      new IntersectionObserver(function(es){ es.forEach(function(e){
-        if(e.intersectionRatio>0.5){ nav&&nav.classList.add('nav--hidden'); yt('playVideo'); if(soundOn) yt('unMute'); }
-        else { nav&&nav.classList.remove('nav--hidden'); yt('mute'); yt('pauseVideo'); soundOn=false; setMuted(true); }
-      }); },{threshold:[0,0.5,1]}).observe(sec);
-    }
-    // start with nav hidden over the hero
-    nav&&nav.classList.add('nav--hidden');
-  })();
-</script>
-
 </body>
 </html>
