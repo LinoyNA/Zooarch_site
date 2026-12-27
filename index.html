@@ -197,10 +197,7 @@
 }
 </script>
 
-<link rel="preconnect" href="https://www.youtube.com">
-<link rel="preconnect" href="https://www.google.com">
-<link rel="preconnect" href="https://i.ytimg.com">
-<link rel="preload" href="images/site/poster.webp" as="image" fetchpriority="high">
+<link rel="preload" href="images/site/film-start.webp" as="image" fetchpriority="high">
 <link rel="preload" href="fonts/amatic-700.woff2" as="font" type="font/woff2" crossorigin>
 <!-- Google tag (gtag.js) -->
 <script src="/extras.js?v=3" defer></script>
@@ -276,8 +273,8 @@ header .btn{white-space:nowrap;margin-left:auto;min-height:46px;font-size:17px;p
 .film{position:absolute;inset:0;overflow:clip;}
 :where(img){height:auto}
 .hold .sk{background-image:none!important}
-.film iframe,.film video{position:absolute;left:50%;top:50%;translate:-50% -50%;width:max(100vw,177.78svh);height:max(56.25vw,100svh);border:0;object-fit:cover;pointer-events:none;opacity:0;transition:opacity .8s}
-.film.on iframe,.film.on video{opacity:1}
+.film video{position:absolute;left:50%;top:50%;translate:-50% -50%;width:max(100vw,177.78svh);height:max(56.25vw,100svh);border:0;object-fit:cover;pointer-events:none;opacity:0;transition:opacity .8s}
+.film.on video{opacity:1}
 .wait{position:absolute;inset:0;display:grid;place-items:center;background:var(--bones),radial-gradient(70% 80% at 50% 45%,#22708b,#0f3f52);background-size:300px,auto;transition:opacity .8s}
 .film.on .wait{opacity:0;visibility:hidden}
 .wait img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
@@ -288,17 +285,14 @@ header .btn{white-space:nowrap;margin-left:auto;min-height:46px;font-size:17px;p
 #top .mound{height:auto;pointer-events:none}#top .mound svg{height:17svh}
 #top .say p{font:700 clamp(32.16px,3.082vw,48.24px)/1.1 var(--disp)}
 /* phones: the whole film is shown uncropped and the next layer already peeks out below */
-@media(max-width:699px){#top,#top .stage{height:calc(66px + 56.25vw + 226px)}.film{top:66px;bottom:226px;transform:none}.film iframe,.film video{width:100vw;height:56.25vw}#top .mound svg{height:0}#top .mound::after{height:226px;top:auto;bottom:0}#top .say{bottom:181px}#top .say p{font-size:31px}#top .say .btn{display:none}#snd{right:10px;bottom:236px;min-height:46px;font-size:16px;padding:6px 14px 6px 11px}}
+@media(max-width:699px){#top,#top .stage{height:calc(66px + 56.25vw + 226px)}.film{top:66px;bottom:226px;transform:none}.film video{width:100vw;height:56.25vw}#top .mound svg{height:0}#top .mound::after{height:226px;top:auto;bottom:0}#top .say{bottom:181px}#top .say p{font-size:31px}#top .say .btn{display:none}#snd{right:10px;bottom:236px;min-height:46px;font-size:16px;padding:6px 14px 6px 11px}}
 </style>
 <section class="layer" id="top" data-lt data-name="Video">
  <div class="stage">
-  <div class="film" id="film" data-yt="mF5PBV6xM4s" data-mp4=""><div class="wait"><img src="images/site/poster.webp" alt="Both books lying in an excavation, surrounded by a brush, picks and bones" width="1400" height="1165"></div></div>
-  <script>
-  // the film starts first; the pictures further down wait for it (see "rest" in the script at the end)
-  document.documentElement.classList.add('hold');
-  {const m=document.getElementById('film'),id=m.dataset.yt;if(!m.dataset.mp4&&location.protocol.startsWith('http')){const f=document.createElement('iframe');f.title='ZooArchaeology for Kids video';f.allow='autoplay; encrypted-media; picture-in-picture';f.referrerPolicy='strict-origin-when-cross-origin';f.tabIndex=-1;
-  f.src=`https://www.youtube.com/embed/${id}?autoplay=1&mute=1&playsinline=1&loop=1&playlist=${id}&controls=0&rel=0&modestbranding=1&enablejsapi=1&origin=${encodeURIComponent(location.origin)}`;f.setAttribute('fetchpriority','high');m.prepend(f)}}
-  </script>
+  <div class="film" id="film"><video muted autoplay loop playsinline preload="auto" disablepictureinpicture aria-label="Film about the ZooArchaeology for Kids books"></video><div class="wait"><img src="images/site/film-start.webp" alt="A hand touching weathered rock, the opening of the film" width="848" height="478"></div></div>
+  <script>document.documentElement.classList.add('hold');
+  // slow or data-saving connections get the light file, so the film does not stop in the middle
+  {const c=navigator.connection,slow=c&&(c.saveData||c.downlink<2.5||/2g|3g/.test(c.effectiveType));document.querySelector('#film video').src=slow?'video/film-light.mp4':'video/film.mp4'}</script>
   <button id="snd" type="button" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5v5h3.6L12.5 19V5L7.6 9.5z" fill="currentColor"/><path class="w" d="M16 9a4.5 4.5 0 010 6M18.6 6.4a8 8 0 010 11.2"/><path class="x" d="M16.5 9.5l5 5M21.5 9.5l-5 5"/></svg><span>Turn sound on</span></button>
   <div class="mound" style="--f:#2b1610"><svg viewBox="0 0 1200 240" preserveAspectRatio="none"><path fill="#2b1610" d="M0 70C120 34 210 62 330 78s190 40 300 34 200-54 320-56 160-30 250-8V240H0z"/></svg></div>
   <div class="say"><p>A book series by Dr. Linoy Namdar</p><a class="btn" href="#order">Order the set, €40</a></div>
@@ -584,27 +578,21 @@ function frame(now){raf=0;const dt=Math.min(50,now-then||16);then=now;const t=sc
  chrome(t);film(t);if(y!==t||mx!==tx||my!==ty)go()}
 const go=()=>{calm||raf||(raf=requestAnimationFrame(frame))};
 // ---- opening video: starts by itself, muted, looping. The poster shows until the first picture is there.
-// To use your own file instead of YouTube, write its path in data-mp4 on #film.
-const fm=$('#film');let fr=null,vd=null,playing=true;const show=()=>{fm.classList.add('on');setTimeout(rest,600)};
+// the film is our own file; its first picture is already on screen, so it takes over once past the fade-in
+const fm=$('#film'),vd=fm.querySelector('video');let playing=true;const show=()=>fm.classList.add('on');
+vd.addEventListener('timeupdate',()=>{if(vd.currentTime>.8)show()});
+// the pictures further down wait until 15 seconds of film are ready
+const ahead=setInterval(()=>{const b=vd.buffered,n=b.length?b.end(b.length-1)-vd.currentTime:0;if(!held||n>15||vd.error||b.length&&b.end(b.length-1)>=vd.duration-.5){clearInterval(ahead);rest()}},300);
 let held=true;const rest=()=>{if(!held)return;held=false;document.documentElement.classList.remove('hold');for(const i of document.images){i.loading='eager';i.decode?.().catch(()=>{})}};
-for(const e of['scroll','touchstart','keydown'])addEventListener(e,rest,{passive:true,once:true});setTimeout(rest,calm||location.hash?0:6000);
-const tell=(func,...args)=>fr?.contentWindow?.postMessage(JSON.stringify({event:'command',func,args}),'*');
+for(const e of['scroll','touchstart','keydown'])addEventListener(e,rest,{passive:true,once:true});setTimeout(rest,calm||location.hash?0:25000);
 // browsers only allow sound after a tap, so the film starts muted and one tap on it (or on the button) turns the sound on
 let loud=false;const snd=$('#snd');
-const sound=on=>{loud=on;snd.setAttribute('aria-pressed',on);snd.lastChild.textContent=on?'Turn sound off':'Turn sound on';if(vd){vd.muted=!on;if(on)vd.play().catch(()=>{})}else if(on){tell('unMute');tell('setVolume',100);tell('playVideo')}else tell('mute')};
+const sound=on=>{loud=on;snd.setAttribute('aria-pressed',on);snd.lastChild.textContent=on?'Turn sound off':'Turn sound on';vd.muted=!on;if(on)vd.play().catch(()=>{})};
 snd.addEventListener('click',()=>sound(!loud));fm.addEventListener('click',()=>{if(fm.classList.contains('on'))sound(!loud)});
-const play=()=>{vd?vd.play().catch(()=>{}):tell('playVideo')};
-if(fm.dataset.mp4){vd=document.createElement('video');Object.assign(vd,{muted:true,loop:true,playsInline:true,autoplay:true,preload:'auto',src:fm.dataset.mp4});vd.setAttribute('muted','');vd.addEventListener('playing',show);fm.prepend(vd);play()}
-else if(location.protocol.startsWith('http')){const id=fm.dataset.yt;let blocked=false,seen=false;
- addEventListener('securitypolicyviolation',e=>{if(/youtube/.test(e.blockedURI)){blocked=true;fr?.remove();fr=null}});
- fr=fm.querySelector('iframe');
- addEventListener('message',e=>{if(!fr||e.source!==fr.contentWindow||!/^https:\/\/www\.youtube(-nocookie)?\.com$/.test(e.origin))return;let d;try{d=JSON.parse(e.data)}catch{return}
-  if(!seen){seen=true;if(!loud)tell('mute');if(playing)tell('playVideo')}if((d.event==='onStateChange'?d.info:d.info?.playerState)===1)show()});
- {let k=0;const hi=setInterval(()=>{if(!fr||seen||++k>150)return clearInterval(hi);fr.contentWindow.postMessage(JSON.stringify({event:'listening',id:1,channel:'widget'}),'*')},100)}
- setTimeout(()=>{if(fr&&!blocked&&seen)show()},9000)}
+const play=()=>{vd.play().catch(()=>{})};play();
 // a phone in battery saver may refuse autoplay: the first touch anywhere starts it
 for(const e of['touchend','click','keydown'])addEventListener(e,()=>{if(playing&&!fm.classList.contains('on'))play()},{passive:true});
-const film=t=>{const on=t<(small?S[1]*.6:S[1]-vh*.3);if(on!==playing){playing=on;if(!on&&loud)sound(false);on?play():vd?vd.pause():tell('pauseVideo')}};
+const film=t=>{const on=t<(small?S[1]*.6:S[1]-vh*.3);if(on!==playing){playing=on;if(!on&&loud)sound(false);on?play():vd.pause()}};
 if(calm){L.forEach((s,i)=>draw(i,1,s.classList.contains('bk')?.62:0,0)),$$('.edges svg').forEach(e=>e.style.transform='');words.forEach(w=>w.classList.add('on'));addEventListener('scroll',()=>chrome(scrollY),{passive:true});chrome(scrollY)}
 else{addEventListener('scroll',go,{passive:true});addEventListener('pointermove',e=>{if(e.pointerType==='mouse'){tx=e.clientX/innerWidth*2-1;ty=e.clientY/innerHeight*2-1;go()}},{passive:true});go()}
 let ow=innerWidth,op=vh;const re=()=>{const w=innerWidth,p=probe.offsetHeight,c=w!==ow||p!==op;ow=w;op=p;measure();go()};
