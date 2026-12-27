@@ -9,5 +9,10 @@ const ask=()=>{if(box)return;box=document.createElement('div');box.className='ck
  box.addEventListener('click',e=>{const v=e.target.dataset?.v;if(!v)return;const had=!!window.gtag;set(v);box.remove();box=null;if(v==='yes')load();else{wipe();if(had)location.reload()}});document.body.append(box)};
 const c=get();if(c==='yes')load();else if(c!=='no')ask();
 document.addEventListener('click',e=>{if(e.target.closest?.('[data-cookies]'))ask()});
-// on a phone the sign-up button opens the mail app straight away; on a computer it opens a Gmail draft
-if(matchMedia('(pointer:coarse)').matches)for(const a of document.querySelectorAll('.upd .go')){const u=new URL(a.href),g=k=>encodeURIComponent(u.searchParams.get(k)||'');a.href=`mailto:${u.searchParams.get('to')}?subject=${g('su')}&body=${g('body')}`;a.removeAttribute('target')}}
+// e-mail sign-up: sends the address without leaving the page
+const f=document.querySelector('.upd form');if(f)f.addEventListener('submit',async e=>{e.preventDefault();const b=f.querySelector('button'),bad=f.querySelector('.bad'),t=b.textContent;b.disabled=true;b.textContent='Sending';bad.textContent='';
+ const stop=new AbortController(),clock=setTimeout(()=>stop.abort(),15000);let ok=false;
+ try{const r=await fetch(f.action,{method:'POST',body:new FormData(f),headers:{Accept:'application/json'},signal:stop.signal});ok=r.ok&&(await r.json()).success===true}catch{}
+ clearTimeout(clock);b.disabled=false;b.textContent=t;
+ if(ok){const d=f.nextElementSibling;f.hidden=true;d.textContent='Thank you, you are on the list.';d.focus()}
+ else bad.innerHTML='That did not go through. Try again, or write to <a href="mailto:na.zooarch@gmail.com?subject=Updates">na.zooarch@gmail.com</a>.'})}
