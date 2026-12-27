@@ -1,0 +1,20 @@
+/* e-mail updates, cookie choice, small footer links: used by the home page and the blog */
+.upd{position:relative;z-index:3;background:#0f3f52;color:#fffdf0;padding:clamp(34px,5vw,60px) var(--gut);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:18px 50px;align-items:center;scroll-margin-top:70px}
+.upd h3{font:700 clamp(42px,4.4vw,64px)/1 var(--disp);color:#f1e78f;margin:0}
+.upd p,#order .upd p{margin:8px 0 0;font-size:18px;line-height:1.45;max-width:34em}
+.upd label{display:block;font-weight:700;font-size:18px;margin-bottom:6px}
+.upd .row{display:flex;gap:10px;flex-wrap:wrap}
+.upd input[type=email]{flex:1 1 220px;min-width:0;min-height:54px;padding:8px 14px;font:500 18px/1.2 var(--text);color:#2b1610;background:#fff;border:2px solid #fff;border-radius:12px 9px 13px 8px}
+.upd button{min-height:54px;padding:8px 26px;border:0;border-radius:14px 10px 16px 9px;background:#f1e78f;color:#2b1610;font:700 18px/1 var(--text);cursor:pointer}
+.upd .fine,#order .upd .fine{font-size:16px;margin-top:10px}.upd a{color:inherit}
+.upd .hp{position:absolute;left:-9999px}
+.upd .done{display:none;font:700 clamp(34px,3.4vw,46px)/1.1 var(--disp);color:#f1e78f}
+.upd.ok form{display:none}.upd.ok .done{display:block}
+.links{display:inline-flex;flex-wrap:wrap;gap:0 22px}
+.links a,.links button{padding:12px 0;border:0;background:none;color:inherit;font:inherit;text-decoration:underline;cursor:pointer}
+.bfoot{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:0 30px}
+.ck{position:fixed;z-index:200;left:14px;bottom:14px;width:min(430px,calc(100vw - 28px));background:#fffdf0;color:#2b1610;border-radius:18px 14px 20px 13px;padding:16px 18px;box-shadow:0 20px 50px -10px rgba(20,8,4,.65);font:500 16px/1.4 'Barlow',system-ui,sans-serif}
+.ck p{margin:0 0 12px}.ck a{color:inherit}
+.ck div{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.ck button{min-height:48px;border:2px solid #2b1610;border-radius:12px 9px 13px 8px;background:#f1e78f;color:#2b1610;font:700 17px/1 'Barlow',system-ui,sans-serif;cursor:pointer}
+@media(max-width:899px){.upd{grid-template-columns:minmax(0,1fr)}}
