@@ -1,4 +1,5 @@
 User-agent: *
 Allow: /
+Disallow: /gift/
 
 Sitemap: https://zooarchforkids.com/sitemap.xml

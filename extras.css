@@ -17,3 +17,17 @@
 .ck div{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .ck button{min-height:48px;border:2px solid #2b1610;border-radius:12px 9px 13px 8px;background:#f1e78f;color:#2b1610;font:700 17px/1 'Barlow',system-ui,sans-serif;cursor:pointer}
 @media(max-width:899px){.upd{grid-template-columns:minmax(0,1fr)}}
+
+.upd .get,.gift .get{display:inline-flex;align-items:center;min-height:48px;margin-top:10px;padding:8px 20px;border-radius:14px 10px 16px 9px;background:#f1e78f;color:#2b1610;font:700 18px/1.1 'Barlow',system-ui,sans-serif;text-decoration:none}
+.upd .done .get{display:flex;width:max-content;max-width:100%}
+.gift{position:fixed;z-index:150;left:18px;bottom:18px;width:330px;max-width:calc(100vw - 28px);max-height:calc(100svh - 28px);overflow:auto;background:#fffdf0;color:#2b1610;border-radius:26px 20px 28px 18px;padding:18px 20px 16px;box-shadow:0 24px 60px -12px rgba(20,8,4,.7);font:500 16px/1.4 'Barlow',system-ui,sans-serif;animation:giftin .45s cubic-bezier(.2,.9,.3,1.2)}
+.gift.off{display:none}.gift>img{display:block;height:130px;width:auto;margin:0 auto 10px}
+.gift h3{font:700 38px/1 'Amatic SC',cursive;color:#9f3b20;margin:0 0 6px}.gift p{margin:0}.gift form{margin-top:12px}.gift [hidden],.gift form[hidden]{display:none}
+.gift label{display:block;font-weight:700;margin-bottom:4px}.gift input[type=email]{width:100%;min-height:48px;padding:8px 12px;font:500 17px/1.2 'Barlow',system-ui,sans-serif;color:#2b1610;background:#fff;border:2px solid #2b1610;border-radius:12px 9px 13px 8px}
+.gift [type=submit]{width:100%;min-height:50px;margin-top:10px;border:0;border-radius:14px 10px 16px 9px;background:#9f3b20;color:#fffdf0;font:700 18px/1 'Barlow',system-ui,sans-serif;cursor:pointer}.gift [type=submit]:disabled{opacity:.7}
+.gift .bad{color:#9f3b20;font-weight:700;margin-top:8px}.gift .bad:empty,.gift .done:empty{display:none}.gift .fine{font-size:14px;margin-top:9px}.gift a{color:inherit}
+.gift .done{margin-top:12px;font-weight:700;font-size:18px;outline:0}.gift .get{display:flex;justify-content:center}
+.gift .gx{position:absolute;right:8px;top:8px;width:44px;height:44px;border:0;background:none;color:#2b1610;font:500 30px/1 'Barlow',system-ui,sans-serif;cursor:pointer}
+@keyframes giftin{from{opacity:0;transform:translateY(30px) scale(.9)}}
+@media(max-width:599px){.gift{left:14px;bottom:14px;width:calc(100vw - 28px);display:grid;grid-template-columns:84px 1fr;gap:0 12px;align-items:center;padding:14px 16px 12px}.gift.off{display:none}.gift>img{height:auto;width:84px;margin:0}.gift h3{font-size:30px;padding-right:30px}.gift form,.gift .done{grid-column:1/-1}}
+@media(prefers-reduced-motion:reduce){.gift{animation:none}}

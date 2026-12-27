@@ -10,7 +10,7 @@
 <meta property="og:image" content="https://zooarchforkids.com/images/share.jpg">
 <meta property="og:url" content="https://zooarchforkids.com/order.html">
 <meta name="robots" content="index, follow">
-<link rel="stylesheet" href="/extras.css?v=3"><script src="/extras.js?v=3" defer></script>
+<link rel="stylesheet" href="/extras.css?v=4"><script src="/extras.js?v=4" defer></script>
 <style>
 @font-face{font-family:'Amatic SC';font-weight:700;font-display:swap;src:url(fonts/amatic-700.woff2) format('woff2')}
 @font-face{font-family:'Barlow';font-weight:400;font-display:swap;src:url(fonts/barlow-400.woff2) format('woff2')}
@@ -127,7 +127,7 @@ dialog img{display:block;max-width:100%;max-height:86vh;border-radius:4px}
 <dialog id="dlg"></dialog>
 <script>
 {
-// Prices and countries live in /shop.json. "orders" there is the address of the Google script that emails the buyer; while it is empty, orders reach the author through Web3Forms.
+// Prices and countries live in /shop.json. "mailer" there is the address of the Google script that sends the automatic emails; while it is empty, orders reach the author through Web3Forms.
 const $=s=>document.querySelector(s),land=$('#land'),qty=$('#qty'),form=$('#till'),go=$('.go'),msg=$('#msg'),eur=n=>'€'+n.toFixed(2),name=new Intl.DisplayNames(['en'],{type:'region'});
 const MAIL='<a href="mailto:na.zooarch@gmail.com?subject=Order%20-%20ZooArchaeology%20for%20Kids">na.zooarch@gmail.com</a>';let shop=null;
 const calc=()=>{const n=Math.max(1,Math.floor(+qty.value)||1),r=shop?.shipping[land.value],price=(shop?.price||40)*n,big=shop&&n>shop.maxSets,how=$('#how'),ship=r&&!big?r[0][shop.shippingUpToSets.findIndex(m=>n<=m)]:null,other=land.value==='other';
@@ -143,7 +143,7 @@ form.addEventListener('submit',async e=>{e.preventDefault();await ready;if(!shop
  if(!v('#nm')||!v('#ad')||!place){msg.textContent='Please fill in your name, address and country.';return}
  const ref='ZK-'+Array.from(crypto.getRandomValues(new Uint8Array(6)),b=>'ABCDEFGHJKLMNPQRSTUVWXYZ23456789'[b%32]).join(''),total=k.ship!=null?k.price+k.ship:null,q='To be quoted';
  go.disabled=true;go.textContent='Sending';let ok=$('#bot').checked;
- if(!ok&&shop.orders)ok=await post(shop.orders,{body:JSON.stringify({ref,country:land.value,place,sets:k.n,total,name:v('#nm'),address:v('#ad'),email:v('#em'),phone:v('#ph')})});
+ if(!ok&&shop.mailer)ok=await post(shop.mailer,{body:JSON.stringify({do:'order',ref,country:land.value,place,sets:k.n,total,name:v('#nm'),address:v('#ad'),email:v('#em'),phone:v('#ph')})});
  if(!ok)ok=await post('https://api.web3forms.com/submit',{headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify({access_key:'15afba0d-46c9-4c62-99c9-f6db1177ab1e',from_name:'ZooArchaeology for Kids orders',subject:'New book order '+ref+' from '+v('#nm'),Order:ref,Name:v('#nm'),email:v('#em'),Phone:v('#ph'),Address:v('#ad'),Country:place,Sets:k.n,Books:k.price!=null?eur(k.price):q,Shipping:k.ship!=null?eur(k.ship):q,Total:total!=null?eur(total):q})});
  go.disabled=false;go.textContent='Send order request';
  if(!ok){msg.innerHTML='Your request did not go through. Try again, or write to '+MAIL+'.';return}

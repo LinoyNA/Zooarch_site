@@ -1,5 +1,5 @@
 {
- "orders": "",
+ "mailer": "",
  "price": 40,
  "maxSets": 9,
  "shippingUpToSets": [2, 6, 9],
