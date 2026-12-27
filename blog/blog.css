@@ -36,6 +36,7 @@ h1,h2,h3{font-family:var(--disp);font-weight:700;line-height:1;text-wrap:balance
 .refs{border-top:3px solid var(--soil);padding-top:22px}
 .refs h3{font-size:38px;margin-bottom:12px}
 .refs .ref{font-size:16px;line-height:1.5;margin-bottom:10px;overflow-wrap:anywhere}
+.more{margin-top:44px}.more h3{font-size:38px;margin-bottom:8px}.more ul{list-style:none}.more a{display:block;padding:10px 0;border-top:2px solid rgba(43,22,16,.2);font-weight:700;text-decoration:none}.more a:hover{text-decoration:underline;color:var(--h)}
 /* ---- the books ---- */
 .post-cta-box{position:relative;z-index:3;color:var(--bone);background:var(--red) var(--bones);background-size:300px}
 .p-earthquake .post-cta-box{background-color:var(--teal)}
