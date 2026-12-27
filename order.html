@@ -41,7 +41,8 @@ h1{font-size:clamp(54px,6vw,92px);line-height:.94;color:var(--red)}
 .has li::before{content:"";position:absolute;left:0;top:11px;width:23px;height:15px;background:var(--red);-webkit-mask:var(--bone1) center/contain no-repeat;mask:var(--bone1) center/contain no-repeat}
 .till{background:var(--bone);border-radius:18px 14px 20px 13px;padding:clamp(18px,2vw,28px);box-shadow:0 18px 36px -20px rgba(43,22,16,.6)}
 label{display:block;font-weight:700;margin-bottom:6px}
-select{width:100%;min-height:52px;font:500 17px/1.2 var(--text);color:var(--soil);background:#fff;border:2px solid var(--soil);border-radius:10px;padding:8px 12px}
+.till h2{font-size:46px;color:var(--red);margin-bottom:10px}.till>label,#elsewhere{margin-top:14px}.two{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:14px}.till .go{margin-top:20px}#sent p{margin-top:10px}#sent:focus{outline:0}[hidden]{display:none!important}@media(max-width:480px){.two{grid-template-columns:minmax(0,1fr)}}
+textarea{resize:vertical;line-height:1.45!important}select,input:not([type=checkbox]),textarea{width:100%;min-height:52px;font:500 17px/1.2 var(--text);color:var(--soil);background:#fff;border:2px solid var(--soil);border-radius:10px;padding:8px 12px}
 .how{margin-top:12px;padding:12px 14px;border:2px solid var(--red);border-radius:10px;background:var(--sun);font-weight:700;line-height:1.35}.how small{display:block;font-size:16px;font-weight:500}
 .go[disabled]{opacity:.65;cursor:wait}
 dl{margin:16px 0 18px}dl div{display:flex;justify-content:space-between;gap:16px;padding:7px 0;border-bottom:1px solid rgba(43,22,16,.18)}dd{font-weight:700;font-variant-numeric:tabular-nums;text-align:end}
@@ -83,14 +84,23 @@ dialog img{display:block;max-width:100%;max-height:86vh;border-radius:4px}
   <p class="lead">Two illustrated archaeology books for kids ages 6 to 16, written and designed by zooarchaeologist Dr. Linoy Namdar.</p>
   <ul class="has"><li>Book I: Hunter-Gatherers and Wild Species</li><li>Book II: The Neolithic Revolution</li><li>In English, 40 pages in each book</li><li>Anatomical atlas and activity pages</li><li>Gift: archaeological bookmark and postcard</li></ul>
   <form class="till" id="till">
-   <label for="land">Where should we send it?</label>
-   <select id="land" autocomplete="country"><option value="">Choose your country</option></select>
+   <h2 id="fh">Order form</h2>
+   <div class="two"><div><label for="land">Country</label>
+   <select id="land" name="country" autocomplete="country" required><option value="">Choose your country</option></select></div>
+   <div><label for="qty">Number of sets</label><input id="qty" name="sets" type="number" inputmode="numeric" min="1" max="999" step="1" value="1" required></div></div>
+   <div id="elsewhere" hidden><label for="land2">Which country?</label><input id="land2" name="country2" type="text" autocomplete="country-name" maxlength="60"></div>
    <p class="how" id="how" hidden></p>
-   <dl aria-live="polite"><div><dt>The set</dt><dd>€40.00</dd></div><div><dt>Shipping</dt><dd id="ship">Choose a country</dd></div><div class="tot"><dt>Total</dt><dd id="sum">€40.00 + shipping</dd></div></dl>
-   <button class="go" type="submit">Order by email</button>
+   <dl aria-live="polite"><div><dt id="setl">1 set</dt><dd id="setp">€40.00</dd></div><div><dt>Shipping</dt><dd id="ship">Choose a country</dd></div><div class="tot"><dt>Total</dt><dd id="sum">€40.00 + shipping</dd></div></dl>
+   <label for="nm">Full name</label><input id="nm" name="name" type="text" autocomplete="name" maxlength="80" required>
+   <label for="ad">Delivery address</label><textarea id="ad" name="address" rows="3" autocomplete="street-address" maxlength="300" placeholder="Street and number, postcode, city" required></textarea>
+   <div class="two"><div><label for="em">Email</label><input id="em" name="email" type="email" autocomplete="email" maxlength="120" required></div>
+   <div><label for="ph">Phone</label><input id="ph" name="phone" type="tel" autocomplete="tel" maxlength="30" pattern="[0-9+()\-. ]{6,30}" title="Numbers, spaces and + only" required></div></div>
+   <input type="checkbox" name="botcheck" id="bot" style="display:none" tabindex="-1" aria-hidden="true">
+   <button class="go" type="submit">Send order request</button>
    <p class="msg" id="msg" role="alert"></p>
-   <p class="fine">We send your order within 3 days. Delivery time starts after that. You order by email, and Dr. Namdar replies with the payment details. Outside the EU, your country may charge import tax on delivery. <a href="/privacy.html">Privacy</a></p>
+   <p class="fine">You do not pay now. Dr. Namdar will contact you with the payment details, and your books are sent within 3 days of payment. Outside the EU, your country may charge import tax on delivery. For adults: kids, please ask a parent. <a href="/privacy.html">Privacy</a></p>
   </form>
+  <div class="till" id="sent" role="status" tabindex="-1" hidden><h2>Your request was sent</h2><p>Thank you. The author will contact you by email with the payment details.</p><p id="sentl"></p><p class="fine">Nothing after a day or two? Check your spam folder, or write to <a href="mailto:na.zooarch@gmail.com">na.zooarch@gmail.com</a>.</p></div>
  </div>
 </div>
 </section>
@@ -111,33 +121,36 @@ dialog img{display:block;max-width:100%;max-height:86vh;border-radius:4px}
  <div class="rev"><blockquote style="--b:#f1e78f;--r:-2deg"><p>“They’re very informative but also cute and fun.”</p><cite>Atar</cite></blockquote><blockquote style="--b:#fffdf0;--r:1.4deg"><p>“These books are an amazing gift.”</p><cite>Nadegda</cite></blockquote><blockquote style="--b:#e3a33c;--r:-1deg"><p>“Beautifully illustrated and informative.”</p><cite>Sapir</cite></blockquote><blockquote style="--b:#a9d0d2;--r:2deg"><p>“It arrived fast and was well received.”</p><cite>Alex</cite></blockquote></div></div></section>
 
 <section class="band lt" style="--g:var(--ochre)"><div class="edge" aria-hidden="true"><svg viewBox="0 0 1440 130"><path fill="#9f3b20" d="M0 31Q37 31 73 43Q99 16 124 15Q147 6 169 19Q211 52 253 38Q288 25 323 38Q356 9 388 43Q435 11 482 16Q503 50 525 18Q572 51 619 15Q654 28 690 45Q716 18 742 22Q761 37 781 42Q819 8 856 38Q909 36 961 25Q1018 35 1075 34Q1118 17 1161 29Q1216 37 1271 26Q1327 45 1384 15Q1408 16 1433 14Q1486 36 1539 32V130H0Z"/><path fill="#f1e78f" d="M0 67Q30 64 60 53Q93 45 127 50Q157 47 188 61Q241 44 293 71Q317 79 340 75Q367 81 394 74Q415 61 436 74Q497 50 558 59Q612 86 667 53Q688 77 709 61Q745 82 780 75Q829 82 878 75Q934 72 990 70Q1010 84 1029 81Q1063 71 1097 51Q1138 71 1179 60Q1216 80 1253 55Q1292 46 1331 63Q1390 70 1449 51V130H0Z"/><path fill="#e3a33c" d="M0 105Q60 98 119 108Q178 91 236 106Q281 124 326 89Q346 95 366 116Q424 86 481 119Q524 125 566 120Q588 125 609 104Q633 101 658 91Q711 105 764 92Q792 103 820 114Q850 85 880 100Q900 95 921 118Q946 94 972 114Q999 85 1026 96Q1072 113 1118 111Q1139 93 1159 92Q1203 97 1246 114Q1291 107 1335 94Q1378 83 1421 91Q1479 88 1537 88V130H0Z"/></svg></div><div class="bin end"><h2>Before you order</h2>
- <div class="q"><div><h3>Delivery time</h3><p>We send your order within 3 days. After that, delivery takes the time shown next to your country.</p></div><div><h3>Returns</h3><p>Every set is brand new, straight from the publisher. Changed your mind? Tell us within 14 days of delivery and send the books back in new condition. You pay the return postage.</p></div><div><h3>More than one set?</h3><p>Shops can order from 10 sets, and we cover the shipping. For shops, schools and bigger orders, write to <a href="mailto:na.zooarch@gmail.com">na.zooarch@gmail.com</a>.</p></div></div></div></section>
+ <div class="q"><div><h3>Delivery time</h3><p>We send your books within 3 days of payment. After that, delivery takes the time shown next to your country.</p></div><div><h3>Returns</h3><p>Every set is brand new, straight from the publisher. Changed your mind? Tell us within 14 days of delivery and send the books back in new condition. You pay the return postage.</p></div><div><h3>More than one set?</h3><p>Shops can order from 10 sets, and we cover the shipping. For shops, schools and bigger orders, write to <a href="mailto:na.zooarch@gmail.com">na.zooarch@gmail.com</a>.</p></div></div></div></section>
 </main>
 <footer class="bfoot"><span>© 2025 N.A Publishing</span><a class="wd" href="/privacy.html">Privacy</a><a class="wd" href="mailto:na.zooarch@gmail.com?subject=Withdrawal%20from%20contract&amp;body=I%20withdraw%20from%20my%20contract%20for%20the%20ZooArchaeology%20for%20Kids%20set.%0A%0AName%3A%0AOrder%20date%3A%0AAddress%3A%0A">Withdraw from contract here</a></footer>
 <dialog id="dlg"></dialog>
 <script>
 {
-// Prices, countries and the checkout address live in /shop.json
-const $=s=>document.querySelector(s),land=$('#land'),how=$('#how'),go=$('.go'),msg=$('#msg'),eur=n=>'€'+n.toFixed(2),name=new Intl.DisplayNames(['en'],{type:'region'});
+// Prices and countries live in /shop.json. "orders" there is the address of the Google script that emails the buyer; while it is empty, orders reach the author through Web3Forms.
+const $=s=>document.querySelector(s),land=$('#land'),qty=$('#qty'),form=$('#till'),go=$('.go'),msg=$('#msg'),eur=n=>'€'+n.toFixed(2),name=new Intl.DisplayNames(['en'],{type:'region'});
 const MAIL='<a href="mailto:na.zooarch@gmail.com?subject=Order%20-%20ZooArchaeology%20for%20Kids">na.zooarch@gmail.com</a>';let shop=null;
-const calc=()=>{const r=shop?.shipping[land.value];msg.textContent='';how.hidden=!r;if(r){how.textContent=r[1];const t=document.createElement('small');t.textContent=r[2]||'Fixed price of '+r[3]+', charged in euros';how.append(t)}
- $('#ship').textContent=r?eur(r[0]):land.value?'We will quote it':'Choose a country';$('#sum').textContent=eur(40+(r?r[0]:0))+(r?'':' + shipping');return r};
+const calc=()=>{const n=Math.max(1,Math.floor(+qty.value)||1),r=shop?.shipping[land.value],price=(shop?.price||40)*n,big=shop&&n>shop.maxSets,how=$('#how'),ship=r&&!big?r[0][shop.shippingUpToSets.findIndex(m=>n<=m)]:null,other=land.value==='other';
+ msg.textContent='';$('#elsewhere').hidden=!other;$('#land2').required=other;how.hidden=!(r||big||other);how.textContent='';const t=document.createElement('small');
+ if(big){how.textContent='A big order';t.textContent='We will write to you with the price and the shipping.'}else if(r){how.textContent=r[1];t.textContent=r[2]||'Fixed price of '+r[3]+', about '+eur(ship)}else if(other){how.textContent='We will find a way';t.textContent='We will write to you with the shipping price.'}
+ how.append(t);$('#setl').textContent=n+(n>1?' sets':' set');$('#setp').textContent=big?'We will quote it':eur(price);$('#ship').textContent=ship!=null?eur(ship):big||other?'We will quote it':'Choose a country';$('#sum').textContent=big?'We will quote it':ship!=null?eur(price+ship):eur(price)+' + shipping';
+ return{n,ship,price:big?null:price}};
 const ready=fetch('/shop.json',{cache:'no-cache'}).then(r=>{if(!r.ok)throw 0;return r.json()}).then(d=>{shop=d;
- land.insertAdjacentHTML('beforeend',Object.keys(d.shipping).map(c=>[c,name.of(c)]).sort((a,b)=>a[1].localeCompare(b[1])).map(([c,n])=>`<option value="${c}">${n}</option>`).join('')+'<option value="other">Another country</option>');if(d.checkout)go.textContent='Order Now';calc()}).catch(()=>{msg.innerHTML='Shipping prices did not load. Refresh the page, or write to '+MAIL+'.'});
-land.addEventListener('change',calc);addEventListener('pageshow',()=>{go.disabled=false;go.textContent=shop?.checkout?'Order Now':'Order by email';calc()});
+ land.insertAdjacentHTML('beforeend',Object.keys(d.shipping).map(c=>[c,name.of(c)]).sort((a,b)=>a[1].localeCompare(b[1])).map(([c,n])=>`<option value="${c}">${n}</option>`).join('')+'<option value="other">Another country</option>');calc()}).catch(()=>{msg.innerHTML='Shipping prices did not load. Refresh the page, or write to '+MAIL+'.'});
+land.addEventListener('change',calc);qty.addEventListener('input',calc);addEventListener('pageshow',calc);
+const post=async(u,o)=>{const s=new AbortController(),t=setTimeout(()=>s.abort(),25000);try{const r=await fetch(u,{method:'POST',signal:s.signal,...o});return r.ok&&(await r.json()).success===true}catch{return false}finally{clearTimeout(t)}};
+form.addEventListener('submit',async e=>{e.preventDefault();await ready;if(!shop||go.disabled)return;const k=calc(),v=s=>$(s).value.trim(),place=land.value==='other'?v('#land2'):name.of(land.value);
+ if(!v('#nm')||!v('#ad')||!place){msg.textContent='Please fill in your name, address and country.';return}
+ const ref='ZK-'+Array.from(crypto.getRandomValues(new Uint8Array(6)),b=>'ABCDEFGHJKLMNPQRSTUVWXYZ23456789'[b%32]).join(''),total=k.ship!=null?k.price+k.ship:null,q='To be quoted';
+ go.disabled=true;go.textContent='Sending';let ok=$('#bot').checked;
+ if(!ok&&shop.orders)ok=await post(shop.orders,{body:JSON.stringify({ref,country:land.value,place,sets:k.n,total,name:v('#nm'),address:v('#ad'),email:v('#em'),phone:v('#ph')})});
+ if(!ok)ok=await post('https://api.web3forms.com/submit',{headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify({access_key:'15afba0d-46c9-4c62-99c9-f6db1177ab1e',from_name:'ZooArchaeology for Kids orders',subject:'New book order '+ref+' from '+v('#nm'),Order:ref,Name:v('#nm'),email:v('#em'),Phone:v('#ph'),Address:v('#ad'),Country:place,Sets:k.n,Books:k.price!=null?eur(k.price):q,Shipping:k.ship!=null?eur(k.ship):q,Total:total!=null?eur(total):q})});
+ go.disabled=false;go.textContent='Send order request';
+ if(!ok){msg.innerHTML='Your request did not go through. Try again, or write to '+MAIL+'.';return}
+ $('#sentl').textContent='Order '+ref+': '+k.n+(k.n>1?' sets':' set')+' to '+place+(total!=null?', '+eur(total)+' including shipping.':'. We will send you the price.');
+ form.hidden=true;$('#sent').hidden=false;$('#sent').focus();$('#sent').scrollIntoView({block:'center'});form.reset();calc()});
 const dlg=$('#dlg'),open=h=>{dlg.innerHTML=h+'<button class="x" type="button">Close</button>';dlg.showModal()};
 dlg.addEventListener('click',e=>{if(e.target===dlg||e.target.closest('.x')||e.target.tagName==='IMG')dlg.close()});
-$('#till').addEventListener('submit',async e=>{e.preventDefault();await ready;if(!shop)return;const r=calc(),c=land.value;
- if(!c){msg.textContent='Choose your country so we can add shipping.';land.focus();return}
- if(!r)return open('<div class="box"><h2>We will find a way</h2><p>Write to '+MAIL+' with your country and we will send you the shipping price.</p></div>');
- if(shop.checkout){go.disabled=true;go.textContent='Opening PayPal';
-  try{const a=await fetch(shop.checkout,{method:'POST',body:JSON.stringify({do:'create',country:c,total:shop.price+r[0]})}),d=await a.json();if(!/^https:\/\/www\.(sandbox\.)?paypal\.com\//.test(d.url))throw 0;location.href=d.url}
-  catch{go.disabled=false;go.textContent='Order Now';msg.innerHTML='PayPal did not open. Nothing was charged. Try again, or write to '+MAIL+'.'}
-  return}
- const su=encodeURIComponent('Book order - ZooArchaeology for Kids'),bo=encodeURIComponent(`Hello Dr. Namdar,\n\nI would like to order the two-book set.\n\nCountry: ${name.of(c)}\nThe set: ${eur(shop.price)}\nShipping: ${eur(r[0])}\nTotal: ${eur(shop.price+r[0])}\n\nFull name:\nDelivery address:\nPhone for the delivery:\n\nThank you!`);
- const box='mailto:na.zooarch@gmail.com?subject='+su+'&body='+bo;
- msg.innerHTML='Your order email is ready. Add your name and address and send it. If no email opened, <a href="'+box+'">open it here</a> or write to na.zooarch@gmail.com.';
- if(matchMedia('(pointer:coarse)').matches)location.href=box;else window.open('https://mail.google.com/mail/?view=cm&fs=1&to=na.zooarch@gmail.com&su='+su+'&body='+bo,'_blank','noopener')});
 document.querySelectorAll('.zoom').forEach(z=>z.onclick=()=>{open('');const m=z.firstElementChild.cloneNode();dlg.prepend(m)});
 }
 </script>
