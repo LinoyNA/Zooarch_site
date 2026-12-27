@@ -197,10 +197,12 @@
 }
 </script>
 
+<link rel="preconnect" href="https://www.youtube.com">
+<link rel="preconnect" href="https://www.google.com">
+<link rel="preconnect" href="https://i.ytimg.com">
 <link rel="preload" href="images/site/poster.webp" as="image" fetchpriority="high">
 <link rel="preload" href="fonts/amatic-700.woff2" as="font" type="font/woff2" crossorigin>
 <!-- Google tag (gtag.js) -->
-<link rel="stylesheet" href="/extras.css?v=3">
 <script src="/extras.js?v=3" defer></script>
 <style>
 @font-face{font-family:'Amatic SC';font-weight:700;font-display:swap;src:url(fonts/amatic-700.woff2) format('woff2')}
@@ -272,6 +274,8 @@ header .btn{white-space:nowrap;margin-left:auto;min-height:46px;font-size:17px;p
 #top{--g:var(--deep);height:140vh;color:var(--bone)}
 #top .stage{background:var(--deep)}
 .film{position:absolute;inset:0;overflow:clip;}
+:where(img){height:auto}
+.hold .sk{background-image:none!important}
 .film iframe,.film video{position:absolute;left:50%;top:50%;translate:-50% -50%;width:max(100vw,177.78svh);height:max(56.25vw,100svh);border:0;object-fit:cover;pointer-events:none;opacity:0;transition:opacity .8s}
 .film.on iframe,.film.on video{opacity:1}
 .wait{position:absolute;inset:0;display:grid;place-items:center;background:var(--bones),radial-gradient(70% 80% at 50% 45%,#22708b,#0f3f52);background-size:300px,auto;transition:opacity .8s}
@@ -288,12 +292,19 @@ header .btn{white-space:nowrap;margin-left:auto;min-height:46px;font-size:17px;p
 </style>
 <section class="layer" id="top" data-lt data-name="Video">
  <div class="stage">
-  <div class="film" id="film" data-yt="mF5PBV6xM4s" data-mp4=""><div class="wait"><img src="images/site/poster.webp" alt="Both books lying in an excavation, surrounded by a brush, picks and bones"></div></div>
+  <div class="film" id="film" data-yt="mF5PBV6xM4s" data-mp4=""><div class="wait"><img src="images/site/poster.webp" alt="Both books lying in an excavation, surrounded by a brush, picks and bones" width="1400" height="1165"></div></div>
+  <script>
+  // the film starts first; the pictures further down wait for it (see "rest" in the script at the end)
+  document.documentElement.classList.add('hold');
+  {const m=document.getElementById('film'),id=m.dataset.yt;if(!m.dataset.mp4&&location.protocol.startsWith('http')){const f=document.createElement('iframe');f.title='ZooArchaeology for Kids video';f.allow='autoplay; encrypted-media; picture-in-picture';f.referrerPolicy='strict-origin-when-cross-origin';f.tabIndex=-1;
+  f.src=`https://www.youtube.com/embed/${id}?autoplay=1&mute=1&playsinline=1&loop=1&playlist=${id}&controls=0&rel=0&modestbranding=1&enablejsapi=1&origin=${encodeURIComponent(location.origin)}`;f.setAttribute('fetchpriority','high');m.prepend(f)}}
+  </script>
   <button id="snd" type="button" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5v5h3.6L12.5 19V5L7.6 9.5z" fill="currentColor"/><path class="w" d="M16 9a4.5 4.5 0 010 6M18.6 6.4a8 8 0 010 11.2"/><path class="x" d="M16.5 9.5l5 5M21.5 9.5l-5 5"/></svg><span>Turn sound on</span></button>
   <div class="mound" style="--f:#2b1610"><svg viewBox="0 0 1200 240" preserveAspectRatio="none"><path fill="#2b1610" d="M0 70C120 34 210 62 330 78s190 40 300 34 200-54 320-56 160-30 250-8V240H0z"/></svg></div>
   <div class="say"><p>A book series by Dr. Linoy Namdar</p><a class="btn" href="#order">Order the set, €40</a></div>
  </div>
 </section>
+<link rel="stylesheet" href="/extras.css?v=3">
 
 <!-- ============ HERO ============ -->
 <style>
@@ -326,7 +337,7 @@ header .btn{white-space:nowrap;margin-left:auto;min-height:46px;font-size:17px;p
   <div class="mound back" style="--f:#c9812b"><svg viewBox="0 0 1200 240" preserveAspectRatio="none"><path fill="#c9812b" d="M0 90C140 40 250 70 390 44S640 10 800 52s260-8 400 30V240H0z"/></svg></div>
   <div class="finds fb" aria-hidden="true"><svg class="fd" style="--w:13.5;--x:33.5%;--y:76.5%;--mx1:40%;--my1:63.5%;--r:-9deg" viewBox="0 0 200 300"><g stroke="#2b1610" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"><path d="M92 40h16v170H92z" fill="#c98a45"/><path d="M66 12h68q8 0 8 8v4q0 8-8 8h-20l-6 14H92l-6-14H66q-8 0-8-8v-4q0-8 8-8z" fill="#c98a45"/><path d="M58 196q42-10 84 0v96H58z" fill="#dfe5e2"/><path d="M100 196v60" fill="none"/></g><path d="M8 304C36 272 68 262 98 262S169 276 192 304Z" fill="#a9661f"/><path d="M49 286q12-10 26-10M118 280q14 0 24 10" fill="none" stroke="#8a5118" stroke-width="5" stroke-linecap="round"/></svg><svg class="fd" style="--w:8;--x:65.5%;--y:76.5%;--mx1:60%;--my1:64%;--r:5deg" viewBox="0 0 200 300"><g stroke="#2b1610" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"><path d="M90 8h20v282H90z" fill="#fffdf0"/><path d="M90 52h20v44H90zM90 140h20v44H90zM90 228h20v44H90z" fill="#b8321c"/></g><path d="M38 304C57 272 78 262 98 262S146 276 162 304Z" fill="#a9661f"/><path d="M66 286q12-10 26-10M112 280q14 0 24 10" fill="none" stroke="#8a5118" stroke-width="5" stroke-linecap="round"/></svg><svg class="fd" style="--w:11.5;--x:49.5%;--y:74.5%;--mx1:50.5%;--my1:63%;--r:-3deg" viewBox="0 0 240 250"><g stroke="#2b1610" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"><path d="M150 96L196 8l14 8-40 92z" fill="#c98a45"/><path d="M46 92q74-92 148 0" fill="none" stroke-width="7"/><path d="M40 94h160l-20 146H60z" fill="#aebbb9"/><path d="M48 150h144M54 196h132" fill="none" stroke="#7f8f8e"/><ellipse cx="120" cy="94" rx="80" ry="20" fill="#6d4226"/><path d="M62 92q18-30 46-20 26-24 52 0 18 2 18 20-58 22-116 0z" fill="#8a5731"/></g></svg></div>
   <div class="mound" style="--f:#6d2a17"><svg viewBox="0 0 1200 240" preserveAspectRatio="none"><path fill="#8a3520" d="M0 60C120 24 210 62 330 74s190 46 300 40 200-60 320-62 160-34 250-8V240H0z"/><path fill="#6d2a17" d="M0 118c150-34 260 14 420 20s230 18 360-8 260-46 420-22V240H0z"/></svg></div>
-  <div class="finds ff" aria-hidden="true"><svg class="fd" style="--w:17;--x:45.5%;--y:81%;--mx1:24%;--my1:72%;--r:-16deg" viewBox="0 0 260 100"><g stroke="#2b1610" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"><path d="M8 50L112 12q14 38 0 76z" fill="#dfe5e2"/><path d="M14 50h98" fill="none" stroke="#aebbb9"/><path d="M114 44q20 0 24-10h14v32h-14q-4-10-24-10z" fill="#aebbb9"/><path d="M152 30h82q18 0 18 20t-18 20h-82z" fill="#c98a45"/><path d="M170 32v36" fill="none"/></g></svg><svg class="fd" style="--w:7;--x:53%;--y:80%;--mx1:48%;--my1:68.6%;--r:12deg" viewBox="0 0 150 120"><g stroke="#2b1610" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"><path d="M14 40L70 8l66 30-20 68-66 6z" fill="#c4623a"/><path d="M26 58l16-14 14 16 16-16 14 16 16-16 14 14" fill="none" stroke="#fff2cf"/><path d="M32 84q36 10 82-2" fill="none" stroke="#fff2cf"/></g></svg><img class="fd" style="--w:21;--x:62.5%;--y:88.5%;--mx1:86%;--my1:69.3%;--r:-8deg" src="images/site/skull.webp" alt=""><svg class="fd" style="--w:17;--x:52.5%;--y:92.5%;--mx1:50%;--my1:72.6%;--r:14deg" viewBox="0 0 280 100"><g stroke="#2b1610" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"><path d="M8 20q54-8 84-4v68q-30 4-84-4 10-30 0-60z" fill="#f3e6c0"/><path d="M22 34h62M20 50h64M22 66h62" fill="none" stroke="#b99a63" stroke-width="4"/><path d="M92 14h34v72H92z" fill="#aebbb9"/><path d="M126 22q26 0 40 16 54-8 100 2 8 10 0 20-46 10-100 2-14 16-40 16z" fill="#b8321c"/><circle cx="250" cy="50" r="5" fill="#2b1610"/></g></svg><svg class="fd" style="--w:20;--x:31.5%;--y:80%;--mx1:11%;--my1:68.3%;--r:-24deg" viewBox="0 0 300 230"><g stroke="#2b1610" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"><path d="M66 58l20-18 200 166-16 20z" fill="#c98a45"/><path d="M8 120Q34 30 140 8q10 8 6 20Q62 50 26 128z" fill="#dfe5e2"/><path d="M58 34l30-16 26 34-34 24z" fill="#aebbb9"/></g></svg><svg class="fd" style="--w:10;--x:59%;--y:84%;--mx1:66%;--my1:69%;--r:30deg" viewBox="0 0 110 60"><path transform="translate(55 28) rotate(-14) scale(1.15)" d="M-22-5C-34-14-42 0-32 3-42 8-30 20-22 8L22 8C30 20 42 8 32 3 42 0 34-14 22-5Z" fill="#fffdf0" stroke="#2b1610" stroke-width="3.4" stroke-linejoin="round"/></svg><svg class="fd" style="--w:9;--x:43%;--y:88.5%;--mx1:38%;--my1:73.2%;--r:-24deg" viewBox="0 0 110 60"><path transform="translate(55 28) rotate(-14) scale(1.15)" d="M-22-5C-34-14-42 0-32 3-42 8-30 20-22 8L22 8C30 20 42 8 32 3 42 0 34-14 22-5Z" fill="#fffdf0" stroke="#2b1610" stroke-width="3.4" stroke-linejoin="round"/></svg><svg class="fd" style="--w:12;--x:71.5%;--y:84.5%;--mx1:68%;--my1:72.6%;--r:-10deg" viewBox="0 0 210 110"><g stroke="#2b1610" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"><path d="M10 26q10-14 24-6 10 40 60 46 60 4 82-40 8-14 22-6 8 10-2 24-24 52-94 52T10 26z" fill="#fffdf0"/><path d="M62 62l4-14 12 2 4-10 12 6 6-10 12 6 6-8 10 4 2 14" fill="#fffdf0"/></g></svg><svg class="fd" style="--w:10;--x:76.5%;--y:81%;--mx1:31%;--my1:67.6%;--r:8deg" viewBox="0 0 110 60"><path transform="translate(55 28) rotate(-14) scale(1.15)" d="M-22-5C-34-14-42 0-32 3-42 8-30 20-22 8L22 8C30 20 42 8 32 3 42 0 34-14 22-5Z" fill="#fffdf0" stroke="#2b1610" stroke-width="3.4" stroke-linejoin="round"/></svg><svg class="fd" style="--w:11;--x:9%;--y:83%;--mx1:7%;--my1:73%;--r:20deg" viewBox="0 0 110 60"><path transform="translate(55 28) rotate(-14) scale(1.15)" d="M-22-5C-34-14-42 0-32 3-42 8-30 20-22 8L22 8C30 20 42 8 32 3 42 0 34-14 22-5Z" fill="#fffdf0" stroke="#2b1610" stroke-width="3.4" stroke-linejoin="round"/></svg><svg class="fd" style="--w:5.5;--x:24%;--y:82.5%;--mx1:75%;--my1:67%;--r:-30deg" viewBox="0 0 150 120"><g stroke="#2b1610" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"><path d="M14 40L70 8l66 30-20 68-66 6z" fill="#c4623a"/><path d="M26 58l16-14 14 16 16-16 14 16 16-16 14 14" fill="none" stroke="#fff2cf"/><path d="M32 84q36 10 82-2" fill="none" stroke="#fff2cf"/></g></svg></div>
+  <div class="finds ff" aria-hidden="true"><svg class="fd" style="--w:17;--x:45.5%;--y:81%;--mx1:24%;--my1:72%;--r:-16deg" viewBox="0 0 260 100"><g stroke="#2b1610" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"><path d="M8 50L112 12q14 38 0 76z" fill="#dfe5e2"/><path d="M14 50h98" fill="none" stroke="#aebbb9"/><path d="M114 44q20 0 24-10h14v32h-14q-4-10-24-10z" fill="#aebbb9"/><path d="M152 30h82q18 0 18 20t-18 20h-82z" fill="#c98a45"/><path d="M170 32v36" fill="none"/></g></svg><svg class="fd" style="--w:7;--x:53%;--y:80%;--mx1:48%;--my1:68.6%;--r:12deg" viewBox="0 0 150 120"><g stroke="#2b1610" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"><path d="M14 40L70 8l66 30-20 68-66 6z" fill="#c4623a"/><path d="M26 58l16-14 14 16 16-16 14 16 16-16 14 14" fill="none" stroke="#fff2cf"/><path d="M32 84q36 10 82-2" fill="none" stroke="#fff2cf"/></g></svg><img loading="lazy" class="fd" style="--w:21;--x:62.5%;--y:88.5%;--mx1:86%;--my1:69.3%;--r:-8deg" src="images/site/skull.webp" alt="" width="413" height="411"><svg class="fd" style="--w:17;--x:52.5%;--y:92.5%;--mx1:50%;--my1:72.6%;--r:14deg" viewBox="0 0 280 100"><g stroke="#2b1610" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"><path d="M8 20q54-8 84-4v68q-30 4-84-4 10-30 0-60z" fill="#f3e6c0"/><path d="M22 34h62M20 50h64M22 66h62" fill="none" stroke="#b99a63" stroke-width="4"/><path d="M92 14h34v72H92z" fill="#aebbb9"/><path d="M126 22q26 0 40 16 54-8 100 2 8 10 0 20-46 10-100 2-14 16-40 16z" fill="#b8321c"/><circle cx="250" cy="50" r="5" fill="#2b1610"/></g></svg><svg class="fd" style="--w:20;--x:31.5%;--y:80%;--mx1:11%;--my1:68.3%;--r:-24deg" viewBox="0 0 300 230"><g stroke="#2b1610" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"><path d="M66 58l20-18 200 166-16 20z" fill="#c98a45"/><path d="M8 120Q34 30 140 8q10 8 6 20Q62 50 26 128z" fill="#dfe5e2"/><path d="M58 34l30-16 26 34-34 24z" fill="#aebbb9"/></g></svg><svg class="fd" style="--w:10;--x:59%;--y:84%;--mx1:66%;--my1:69%;--r:30deg" viewBox="0 0 110 60"><path transform="translate(55 28) rotate(-14) scale(1.15)" d="M-22-5C-34-14-42 0-32 3-42 8-30 20-22 8L22 8C30 20 42 8 32 3 42 0 34-14 22-5Z" fill="#fffdf0" stroke="#2b1610" stroke-width="3.4" stroke-linejoin="round"/></svg><svg class="fd" style="--w:9;--x:43%;--y:88.5%;--mx1:38%;--my1:73.2%;--r:-24deg" viewBox="0 0 110 60"><path transform="translate(55 28) rotate(-14) scale(1.15)" d="M-22-5C-34-14-42 0-32 3-42 8-30 20-22 8L22 8C30 20 42 8 32 3 42 0 34-14 22-5Z" fill="#fffdf0" stroke="#2b1610" stroke-width="3.4" stroke-linejoin="round"/></svg><svg class="fd" style="--w:12;--x:71.5%;--y:84.5%;--mx1:68%;--my1:72.6%;--r:-10deg" viewBox="0 0 210 110"><g stroke="#2b1610" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"><path d="M10 26q10-14 24-6 10 40 60 46 60 4 82-40 8-14 22-6 8 10-2 24-24 52-94 52T10 26z" fill="#fffdf0"/><path d="M62 62l4-14 12 2 4-10 12 6 6-10 12 6 6-8 10 4 2 14" fill="#fffdf0"/></g></svg><svg class="fd" style="--w:10;--x:76.5%;--y:81%;--mx1:31%;--my1:67.6%;--r:8deg" viewBox="0 0 110 60"><path transform="translate(55 28) rotate(-14) scale(1.15)" d="M-22-5C-34-14-42 0-32 3-42 8-30 20-22 8L22 8C30 20 42 8 32 3 42 0 34-14 22-5Z" fill="#fffdf0" stroke="#2b1610" stroke-width="3.4" stroke-linejoin="round"/></svg><svg class="fd" style="--w:11;--x:9%;--y:83%;--mx1:7%;--my1:73%;--r:20deg" viewBox="0 0 110 60"><path transform="translate(55 28) rotate(-14) scale(1.15)" d="M-22-5C-34-14-42 0-32 3-42 8-30 20-22 8L22 8C30 20 42 8 32 3 42 0 34-14 22-5Z" fill="#fffdf0" stroke="#2b1610" stroke-width="3.4" stroke-linejoin="round"/></svg><svg class="fd" style="--w:5.5;--x:24%;--y:82.5%;--mx1:75%;--my1:67%;--r:-30deg" viewBox="0 0 150 120"><g stroke="#2b1610" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"><path d="M14 40L70 8l66 30-20 68-66 6z" fill="#c4623a"/><path d="M26 58l16-14 14 16 16-16 14 16 16-16 14 14" fill="none" stroke="#fff2cf"/><path d="M32 84q36 10 82-2" fill="none" stroke="#fff2cf"/></g></svg></div>
   <div class="say"><p>Two illustrated archaeology books for kids ages 6 to 16, about ancient animals and the people who lived with them. By zooarchaeologist Dr. Linoy Namdar.</p><a class="btn" href="#order">Order the set, €40</a></div>
  </div></div>
 </section>
@@ -347,7 +358,7 @@ header .btn{white-space:nowrap;margin-left:auto;min-height:46px;font-size:17px;p
   <div><h2 class="lit">A zooarchaeologist reads the past in animal bones.</h2>
   <p style="margin-top:28px">Zooarchaeology is the study of animal bones found in excavations. How old was this goat? Did farmers drink its milk? What was for dinner?</p>
   <p>So keep scrolling. The deeper you dig, the older it gets.</p></div>
-  <figure class="print"><img src="images/site/desk.webp" alt="Both books on a wooden desk beside a magnifying glass, a stone and a drawing of a skeleton"><figcaption>Two books, ready for a closer look</figcaption></figure>
+  <figure class="print"><img loading="lazy" src="images/site/desk.webp" alt="Both books on a wooden desk beside a magnifying glass, a stone and a drawing of a skeleton" width="1496" height="670"><figcaption>Two books, ready for a closer look</figcaption></figure>
  </div></div>
 </section>
 
@@ -386,7 +397,7 @@ header .btn{white-space:nowrap;margin-left:auto;min-height:46px;font-size:17px;p
 <section class="layer long bk" id="farm" data-lt data-name="First farmers" data-e="#8fc0c4,#4e96a8,#175a72">
  <div class="stage"><div class="sink" style="position:absolute;inset:0;transform-style:flat;perspective:1700px">
   <i class="sk cow"></i><i class="sk sheep"></i><div class="floor"></div>
-  <div class="book" style="--k:#35697f"><img src="images/site/blue.webp" alt="Cover of ZooArchaeology for Kids: The Neolithic Revolution"><div class="back"><i class="sk goat"></i></div><div class="spine"><span>ZOO-ARCHAEOLOGY FOR KIDS</span></div><div class="pages"></div><div class="top"></div><div class="bot"></div></div>
+  <div class="book" style="--k:#35697f"><img loading="lazy" src="images/site/blue.webp" alt="Cover of ZooArchaeology for Kids: The Neolithic Revolution" width="1000" height="1312"><div class="back"><i class="sk goat"></i></div><div class="spine"><span>ZOO-ARCHAEOLOGY FOR KIDS</span></div><div class="pages"></div><div class="top"></div><div class="bot"></div></div>
   <i class="sk pig"></i>
   <div class="copy"><p class="no">Book II</p><h2>The Neolithic Revolution</h2><p>People settle down, plant the first fields and start living with animals. Meet the sheep, goats, pigs and cows that changed everything, from the inside out.</p></div>
  </div></div>
@@ -394,7 +405,7 @@ header .btn{white-space:nowrap;margin-left:auto;min-height:46px;font-size:17px;p
 <section class="layer long bk" id="wild" data-lt data-name="Ice Age" data-e="#e3a33c,#c9622f,#7c2c17">
  <div class="stage"><div class="sink" style="position:absolute;inset:0;perspective:1700px">
   <i class="sk mammoth"></i><i class="sk bear"></i><div class="floor"></div>
-  <div class="book" style="--k:#80311c"><img src="images/site/red.webp" alt="Cover of ZooArchaeology for Kids: Hunter-Gatherers and Wild Species"><div class="back"><i class="sk antelope"></i></div><div class="spine"><span>ZOO-ARCHAEOLOGY FOR KIDS</span></div><div class="pages"></div><div class="top"></div><div class="bot"></div></div>
+  <div class="book" style="--k:#80311c"><img loading="lazy" src="images/site/red.webp" alt="Cover of ZooArchaeology for Kids: Hunter-Gatherers and Wild Species" width="1000" height="1312"><div class="back"><i class="sk antelope"></i></div><div class="spine"><span>ZOO-ARCHAEOLOGY FOR KIDS</span></div><div class="pages"></div><div class="top"></div><div class="bot"></div></div>
   <i class="sk deer"></i>
   <div class="copy"><p class="no">Book I</p><h2>Hunter-Gatherers and Wild Species</h2><p>Older ground. Before farms there were hunters, and animals nobody had tamed: Ice Age giants like the woolly mammoth, and herds of red deer.</p></div>
  </div></div>
@@ -412,7 +423,7 @@ header .btn{white-space:nowrap;margin-left:auto;min-height:46px;font-size:17px;p
 </style>
 <section class="layer" id="inside" data-name="In the set" data-e="#6d2a17,#2b1610,#e3a33c">
  <div class="sink"><div class="wrap">
-  <figure class="print"><img src="images/site/pack.webp" alt="The Hunter-Gatherers book peeking out of a navy school backpack with a water bottle"><figcaption>Fits in a school bag, ready for show and tell</figcaption></figure>
+  <figure class="print"><img loading="lazy" src="images/site/pack.webp" alt="The Hunter-Gatherers book peeking out of a navy school backpack with a water bottle" width="1508" height="634"><figcaption>Fits in a school bag, ready for show and tell</figcaption></figure>
   <div><h2>What’s in the set</h2>
   <ul><li><i></i><h3>Two illustrated books</h3><p>Complete skeletons side by side with the living animals.</p></li>
   <li><i></i><h3>An anatomical atlas</h3><p>Find each bone and learn its name.</p></li>
@@ -436,7 +447,7 @@ header .btn{white-space:nowrap;margin-left:auto;min-height:46px;font-size:17px;p
 <section class="layer" id="who" data-lt data-name="The author" data-e="#e3a33c,#22708b,#185369">
  <div class="sink"><div class="wrap">
   <div class="top"><h2>Written by someone who digs for real</h2>
-  <div><img class="face" src="images/site/linoy.webp" alt="Dr. Linoy Namdar"><p>Dr. Linoy Namdar is an archaeologist specializing in zooarchaeology. She studies human-animal relations in the Southern Levant and Europe in prehistoric periods.</p>
+  <div><img loading="lazy" class="face" src="images/site/linoy.webp" alt="Dr. Linoy Namdar" width="900" height="871"><p>Dr. Linoy Namdar is an archaeologist specializing in zooarchaeology. She studies human-animal relations in the Southern Levant and Europe in prehistoric periods.</p>
   <div class="links"><a href="https://www.instagram.com/dr.linoy_namdar_zooarch/">Instagram</a><a href="https://www.researchgate.net/profile/Linoy-Namdar">ResearchGate</a><a href="https://elte-hu.academia.edu/LinoyNamdar">Academia</a><a href="https://www.linkedin.com/in/linoy-namdar-phd-230707166/">LinkedIn</a></div></div></div>
   <div class="tags">
    <blockquote style="--b:#f1e78f;--r:-2.5deg;--y:60vh"><p>“They’re very informative but also cute and fun.”</p><cite>Atar</cite></blockquote>
@@ -468,7 +479,7 @@ header .btn{white-space:nowrap;margin-left:auto;min-height:46px;font-size:17px;p
   <li><a href="blog/cows-milk.html">Did ancient people know that cows could give milk?</a></li>
   <li><a href="blog/earthquake.html">Which earthquake froze a goat herd in time?</a></li>
   <li><a href="blog/bones-dinner.html">What did ancient people eat for dinner?</a></li></ol>
-  <div class="shops"><h3>Find the books in selected museum shops</h3><ul><li class="shops"><img src="images/site/l_shops.webp" alt="Haifa Museums Shops"></li><li class="maritime"><img src="images/site/l_maritime.webp" alt="National Maritime Museum"></li><li class="haifa"><img src="images/site/l_haifa.webp" alt="Haifa Museums"></li><li class="steinhardt"><img src="images/site/l_steinhardt.webp" alt="Steinhardt Museum of Natural History, Tel Aviv"></li><li class="nhm"><img src="images/site/l_nhm.webp" alt="Natural History Museum Vienna"></li></ul></div>
+  <div class="shops"><h3>Find the books in selected museum shops</h3><ul><li class="shops"><img loading="lazy" src="images/site/l_shops.webp" alt="Haifa Museums Shops" width="314" height="190"></li><li class="maritime"><img loading="lazy" src="images/site/l_maritime.webp" alt="National Maritime Museum" width="324" height="584"></li><li class="haifa"><img loading="lazy" src="images/site/l_haifa.webp" alt="Haifa Museums" width="544" height="114"></li><li class="steinhardt"><img loading="lazy" src="images/site/l_steinhardt.webp" alt="Steinhardt Museum of Natural History, Tel Aviv" width="214" height="440"></li><li class="nhm"><img loading="lazy" src="images/site/l_nhm.webp" alt="Natural History Museum Vienna" width="452" height="358"></li></ul></div>
  </div></div>
 </section>
 
@@ -496,7 +507,7 @@ footer{padding:26px var(--gut) 34px;background:var(--soil);color:var(--bone);dis
   <div><h2>Take the dig home</h2><p>Both books, the atlas, the activity pages and the gift: €40 for the set, plus shipping. You order directly from the author. Tell her your country and she will reply with the shipping price. Your books are sent within 3 days.</p>
   <a class="btn" href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=na.zooarch@gmail.com&amp;su=Book%20Order%20%E2%80%93%20ZooArchaeology%20for%20Kids">Order by email</a>
   <small>Or write to <a href="mailto:na.zooarch@gmail.com">na.zooarch@gmail.com</a>.</small></div>
-  <div class="pair"><div class="book" style="--k:#35697f"><div class="cast"></div><img src="images/site/blue.webp" alt="The Neolithic Revolution"><div class="spine"><span>ZOO-ARCHAEOLOGY FOR KIDS</span></div><div class="pages"></div><div class="top"></div><div class="bot"></div></div><div class="book" style="--k:#80311c"><div class="cast"></div><img src="images/site/red.webp" alt="Hunter-Gatherers and Wild Species"><div class="spine"><span>ZOO-ARCHAEOLOGY FOR KIDS</span></div><div class="pages"></div><div class="top"></div><div class="bot"></div></div></div>
+  <div class="pair"><div class="book" style="--k:#35697f"><div class="cast"></div><img loading="lazy" src="images/site/blue.webp" alt="The Neolithic Revolution" width="1000" height="1312"><div class="spine"><span>ZOO-ARCHAEOLOGY FOR KIDS</span></div><div class="pages"></div><div class="top"></div><div class="bot"></div></div><div class="book" style="--k:#80311c"><div class="cast"></div><img loading="lazy" src="images/site/red.webp" alt="Hunter-Gatherers and Wild Species" width="1000" height="1312"><div class="spine"><span>ZOO-ARCHAEOLOGY FOR KIDS</span></div><div class="pages"></div><div class="top"></div><div class="bot"></div></div></div>
  </div>
  <div class="faq" id="faq"><h3>Frequently asked questions</h3><div><details><summary>What is ZooArchaeology for Kids?</summary><p>A children’s book series about zooarchaeology: the study of ancient humans and animals through the bones found in excavations.</p></details><details><summary>What age are the books for?</summary><p>Ages 6 to 16. The illustrations, anatomical atlases and activity pages also suit classrooms and homeschooling.</p></details><details><summary>What do the books cover?</summary><p>Book I covers prehistoric times and Ice Age animals. Book II covers the move to farming and the domestication of animals.</p></details><details><summary>Who wrote the books?</summary><p>Dr. Linoy Namdar, a zooarchaeologist, wrote and designed both books.</p></details><details><summary>How can I order?</summary><p>Order directly from the author: email na.zooarch@gmail.com with your country. Shipping is extra and depends on the country. Books are sent within 3 days. You can also pick them up in selected museum shops.</p></details><details><summary>Do you sell to museum shops, zoos and bookstores?</summary><p>Yes. The series retails at €40. Wholesale is up to 50% off, with a minimum of 20 copies per series. Consignment is for at least 1 year, with 40% of sales going to the shop. International shipping is covered.</p></details></div></div>
  <section class="upd" id="updates" aria-labelledby="updh"><div><h3 id="updh">Get news from the dig</h3><p>New books, new stories and activities, now and then by email.</p></div>
@@ -574,7 +585,9 @@ function frame(now){raf=0;const dt=Math.min(50,now-then||16);then=now;const t=sc
 const go=()=>{calm||raf||(raf=requestAnimationFrame(frame))};
 // ---- opening video: starts by itself, muted, looping. The poster shows until the first picture is there.
 // To use your own file instead of YouTube, write its path in data-mp4 on #film.
-const fm=$('#film');let fr=null,vd=null,playing=true;const show=()=>fm.classList.add('on');
+const fm=$('#film');let fr=null,vd=null,playing=true;const show=()=>{fm.classList.add('on');setTimeout(rest,600)};
+let held=true;const rest=()=>{if(!held)return;held=false;document.documentElement.classList.remove('hold');for(const i of document.images){i.loading='eager';i.decode?.().catch(()=>{})}};
+for(const e of['scroll','touchstart','keydown'])addEventListener(e,rest,{passive:true,once:true});setTimeout(rest,calm||location.hash?0:6000);
 const tell=(func,...args)=>fr?.contentWindow?.postMessage(JSON.stringify({event:'command',func,args}),'*');
 // browsers only allow sound after a tap, so the film starts muted and one tap on it (or on the button) turns the sound on
 let loud=false;const snd=$('#snd');
@@ -584,13 +597,11 @@ const play=()=>{vd?vd.play().catch(()=>{}):tell('playVideo')};
 if(fm.dataset.mp4){vd=document.createElement('video');Object.assign(vd,{muted:true,loop:true,playsInline:true,autoplay:true,preload:'auto',src:fm.dataset.mp4});vd.setAttribute('muted','');vd.addEventListener('playing',show);fm.prepend(vd);play()}
 else if(location.protocol.startsWith('http')){const id=fm.dataset.yt;let blocked=false,seen=false;
  addEventListener('securitypolicyviolation',e=>{if(/youtube/.test(e.blockedURI)){blocked=true;fr?.remove();fr=null}});
- fr=document.createElement('iframe');fr.title='ZooArchaeology for Kids video';fr.allow='autoplay; encrypted-media; picture-in-picture';fr.referrerPolicy='strict-origin-when-cross-origin';fr.tabIndex=-1;
- fr.src=`https://www.youtube.com/embed/${id}?autoplay=1&mute=1&playsinline=1&loop=1&playlist=${id}&controls=0&rel=0&modestbranding=1&enablejsapi=1&origin=${encodeURIComponent(location.origin)}`;
+ fr=fm.querySelector('iframe');
  addEventListener('message',e=>{if(!fr||e.source!==fr.contentWindow||!/^https:\/\/www\.youtube(-nocookie)?\.com$/.test(e.origin))return;let d;try{d=JSON.parse(e.data)}catch{return}
   if(!seen){seen=true;if(!loud)tell('mute');if(playing)tell('playVideo')}if((d.event==='onStateChange'?d.info:d.info?.playerState)===1)show()});
- fr.addEventListener('load',()=>{let k=0;const hi=setInterval(()=>{if(!fr||seen||++k>40)return clearInterval(hi);fr.contentWindow.postMessage(JSON.stringify({event:'listening',id:1,channel:'widget'}),'*')},250);
-  setTimeout(()=>{if(fr&&!blocked)show()},5000)});
- fm.prepend(fr)}
+ {let k=0;const hi=setInterval(()=>{if(!fr||seen||++k>150)return clearInterval(hi);fr.contentWindow.postMessage(JSON.stringify({event:'listening',id:1,channel:'widget'}),'*')},100)}
+ setTimeout(()=>{if(fr&&!blocked&&seen)show()},9000)}
 // a phone in battery saver may refuse autoplay: the first touch anywhere starts it
 for(const e of['touchend','click','keydown'])addEventListener(e,()=>{if(playing&&!fm.classList.contains('on'))play()},{passive:true});
 const film=t=>{const on=t<(small?S[1]*.6:S[1]-vh*.3);if(on!==playing){playing=on;if(!on&&loud)sound(false);on?play():vd?vd.pause():tell('pauseVideo')}};
@@ -598,8 +609,6 @@ if(calm){L.forEach((s,i)=>draw(i,1,s.classList.contains('bk')?.62:0,0)),$$('.edg
 else{addEventListener('scroll',go,{passive:true});addEventListener('pointermove',e=>{if(e.pointerType==='mouse'){tx=e.clientX/innerWidth*2-1;ty=e.clientY/innerHeight*2-1;go()}},{passive:true});go()}
 let ow=innerWidth,op=vh;const re=()=>{const w=innerWidth,p=probe.offsetHeight,c=w!==ow||p!==op;ow=w;op=p;measure();go()};
 addEventListener('resize',()=>{if(innerWidth!==ow||probe.offsetHeight!==op)re()});if('ResizeObserver'in window){const ro=new ResizeObserver(()=>{if(L.some((s,i)=>s.offsetHeight!==H[i]))re()});L.forEach(s=>ro.observe(s))}
-// decode the big pictures up front so none of them stalls the scroll on first sight
-addEventListener('load',()=>document.querySelectorAll('img').forEach(i=>i.decode?.().catch(()=>{})));
 addEventListener('load',re);document.fonts?.ready.then(re);
 }
 {const m={contact:'order',books:'farm',about:'who',blog:'ask',inside:'inside',why:'inside'}[location.hash.slice(1)];if(m)addEventListener('load',()=>setTimeout(()=>document.querySelector(`#core a[href="#${m}"]`)?.click(),300))}
