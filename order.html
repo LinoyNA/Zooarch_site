@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Order the two-book set | ZooArchaeology for Kids</title>
-<meta name="description" content="Order both ZooArchaeology for Kids books, for ages 6 to 16, with the anatomical atlas, activity pages and a gift. €40 plus shipping, paid through PayPal.">
+<meta name="description" content="Order both ZooArchaeology for Kids books, for ages 6 to 16, with the anatomical atlas, activity pages and a gift. €40 plus shipping.">
 <link rel="canonical" href="https://zooarchforkids.com/order.html">
 <meta property="og:title" content="Order the ZooArchaeology for Kids set">
 <meta property="og:image" content="https://zooarchforkids.com/images/share.jpg">
@@ -87,9 +87,9 @@ dialog img{display:block;max-width:100%;max-height:86vh;border-radius:4px}
    <select id="land" autocomplete="country"><option value="">Choose your country</option></select>
    <p class="how" id="how" hidden></p>
    <dl aria-live="polite"><div><dt>The set</dt><dd>€40.00</dd></div><div><dt>Shipping</dt><dd id="ship">Choose a country</dd></div><div class="tot"><dt>Total</dt><dd id="sum">€40.00 + shipping</dd></div></dl>
-   <button class="go" type="submit">Order Now</button>
+   <button class="go" type="submit">Order by email</button>
    <p class="msg" id="msg" role="alert"></p>
-   <p class="fine">We send your order within 3 days. Delivery time starts after that. You pay on PayPal&rsquo;s secure page. Outside the EU, your country may charge import tax on delivery. <a href="/privacy.html">Privacy</a></p>
+   <p class="fine">We send your order within 3 days. Delivery time starts after that. You order by email, and Dr. Namdar replies with the payment details. Outside the EU, your country may charge import tax on delivery. <a href="/privacy.html">Privacy</a></p>
   </form>
  </div>
 </div>
@@ -113,31 +113,31 @@ dialog img{display:block;max-width:100%;max-height:86vh;border-radius:4px}
 <section class="band lt" style="--g:var(--ochre)"><div class="edge" aria-hidden="true"><svg viewBox="0 0 1440 130"><path fill="#9f3b20" d="M0 31Q37 31 73 43Q99 16 124 15Q147 6 169 19Q211 52 253 38Q288 25 323 38Q356 9 388 43Q435 11 482 16Q503 50 525 18Q572 51 619 15Q654 28 690 45Q716 18 742 22Q761 37 781 42Q819 8 856 38Q909 36 961 25Q1018 35 1075 34Q1118 17 1161 29Q1216 37 1271 26Q1327 45 1384 15Q1408 16 1433 14Q1486 36 1539 32V130H0Z"/><path fill="#f1e78f" d="M0 67Q30 64 60 53Q93 45 127 50Q157 47 188 61Q241 44 293 71Q317 79 340 75Q367 81 394 74Q415 61 436 74Q497 50 558 59Q612 86 667 53Q688 77 709 61Q745 82 780 75Q829 82 878 75Q934 72 990 70Q1010 84 1029 81Q1063 71 1097 51Q1138 71 1179 60Q1216 80 1253 55Q1292 46 1331 63Q1390 70 1449 51V130H0Z"/><path fill="#e3a33c" d="M0 105Q60 98 119 108Q178 91 236 106Q281 124 326 89Q346 95 366 116Q424 86 481 119Q524 125 566 120Q588 125 609 104Q633 101 658 91Q711 105 764 92Q792 103 820 114Q850 85 880 100Q900 95 921 118Q946 94 972 114Q999 85 1026 96Q1072 113 1118 111Q1139 93 1159 92Q1203 97 1246 114Q1291 107 1335 94Q1378 83 1421 91Q1479 88 1537 88V130H0Z"/></svg></div><div class="bin end"><h2>Before you order</h2>
  <div class="q"><div><h3>Delivery time</h3><p>We send your order within 3 days. After that, delivery takes the time shown next to your country.</p></div><div><h3>Returns</h3><p>Every set is brand new, straight from the publisher. Changed your mind? Tell us within 14 days of delivery and send the books back in new condition. You pay the return postage.</p></div><div><h3>More than one set?</h3><p>Shops can order from 10 sets, and we cover the shipping. For shops, schools and bigger orders, write to <a href="mailto:na.zooarch@gmail.com">na.zooarch@gmail.com</a>.</p></div></div></div></section>
 </main>
-<footer class="bfoot"><span>© 2025 N.A Publishing</span><a class="wd" href="/privacy.html">Privacy</a><a class="wd" href="mailto:na.zooarch@gmail.com?subject=Withdrawal%20from%20contract&amp;body=I%20withdraw%20from%20my%20contract%20for%20the%20ZooArchaeology%20for%20Kids%20set.%0A%0AName%3A%0AOrder%20date%3A%0APayPal%20transaction%20number%3A%0AAddress%3A%0A">Withdraw from contract here</a></footer>
+<footer class="bfoot"><span>© 2025 N.A Publishing</span><a class="wd" href="/privacy.html">Privacy</a><a class="wd" href="mailto:na.zooarch@gmail.com?subject=Withdrawal%20from%20contract&amp;body=I%20withdraw%20from%20my%20contract%20for%20the%20ZooArchaeology%20for%20Kids%20set.%0A%0AName%3A%0AOrder%20date%3A%0AAddress%3A%0A">Withdraw from contract here</a></footer>
 <dialog id="dlg"></dialog>
 <script>
 {
 // Prices, countries and the checkout address live in /shop.json
-const PAYPAL='TF2WV8M7WCFV4',$=s=>document.querySelector(s),land=$('#land'),how=$('#how'),go=$('.go'),msg=$('#msg'),eur=n=>'€'+n.toFixed(2),name=new Intl.DisplayNames(['en'],{type:'region'});
+const $=s=>document.querySelector(s),land=$('#land'),how=$('#how'),go=$('.go'),msg=$('#msg'),eur=n=>'€'+n.toFixed(2),name=new Intl.DisplayNames(['en'],{type:'region'});
 const MAIL='<a href="mailto:na.zooarch@gmail.com?subject=Order%20-%20ZooArchaeology%20for%20Kids">na.zooarch@gmail.com</a>';let shop=null;
 const calc=()=>{const r=shop?.shipping[land.value];msg.textContent='';how.hidden=!r;if(r){how.textContent=r[1];const t=document.createElement('small');t.textContent=r[2]||'Fixed price of '+r[3]+', charged in euros';how.append(t)}
  $('#ship').textContent=r?eur(r[0]):land.value?'We will quote it':'Choose a country';$('#sum').textContent=eur(40+(r?r[0]:0))+(r?'':' + shipping');return r};
 const ready=fetch('/shop.json',{cache:'no-cache'}).then(r=>{if(!r.ok)throw 0;return r.json()}).then(d=>{shop=d;
- land.insertAdjacentHTML('beforeend',Object.keys(d.shipping).map(c=>[c,name.of(c)]).sort((a,b)=>a[1].localeCompare(b[1])).map(([c,n])=>`<option value="${c}">${n}</option>`).join('')+'<option value="other">Another country</option>');calc()}).catch(()=>{msg.innerHTML='Shipping prices did not load. Refresh the page, or write to '+MAIL+'.'});
-land.addEventListener('change',calc);addEventListener('pageshow',()=>{go.disabled=false;go.textContent='Order Now';calc()});
+ land.insertAdjacentHTML('beforeend',Object.keys(d.shipping).map(c=>[c,name.of(c)]).sort((a,b)=>a[1].localeCompare(b[1])).map(([c,n])=>`<option value="${c}">${n}</option>`).join('')+'<option value="other">Another country</option>');if(d.checkout)go.textContent='Order Now';calc()}).catch(()=>{msg.innerHTML='Shipping prices did not load. Refresh the page, or write to '+MAIL+'.'});
+land.addEventListener('change',calc);addEventListener('pageshow',()=>{go.disabled=false;go.textContent=shop?.checkout?'Order Now':'Order by email';calc()});
 const dlg=$('#dlg'),open=h=>{dlg.innerHTML=h+'<button class="x" type="button">Close</button>';dlg.showModal()};
 dlg.addEventListener('click',e=>{if(e.target===dlg||e.target.closest('.x')||e.target.tagName==='IMG')dlg.close()});
 $('#till').addEventListener('submit',async e=>{e.preventDefault();await ready;if(!shop)return;const r=calc(),c=land.value;
  if(!c){msg.textContent='Choose your country so we can add shipping.';land.focus();return}
  if(!r)return open('<div class="box"><h2>We will find a way</h2><p>Write to '+MAIL+' with your country and we will send you the shipping price.</p></div>');
- go.disabled=true;go.textContent='Opening PayPal';
- if(shop.checkout){
+ if(shop.checkout){go.disabled=true;go.textContent='Opening PayPal';
   try{const a=await fetch(shop.checkout,{method:'POST',body:JSON.stringify({do:'create',country:c,total:shop.price+r[0]})}),d=await a.json();if(!/^https:\/\/www\.(sandbox\.)?paypal\.com\//.test(d.url))throw 0;location.href=d.url}
   catch{go.disabled=false;go.textContent='Order Now';msg.innerHTML='PayPal did not open. Nothing was charged. Try again, or write to '+MAIL+'.'}
   return}
- const f=document.createElement('form');f.method='post';f.action='https://www.paypal.com/cgi-bin/webscr';
- for(const [k,v] of Object.entries({cmd:'_xclick',business:PAYPAL,item_name:'ZooArchaeology for Kids, two-book set',amount:shop.price.toFixed(2),shipping:r[0].toFixed(2),currency_code:'EUR',no_shipping:'2',charset:'utf-8',on0:'Delivery',os0:r[1]+' to '+name.of(c),return:'https://zooarchforkids.com/order-confirmed.html',cancel_return:'https://zooarchforkids.com/order.html',rm:'1'})){const i=document.createElement('input');i.type='hidden';i.name=k;i.value=v;f.append(i)}
- document.body.append(f);f.submit()});
+ const su=encodeURIComponent('Book order - ZooArchaeology for Kids'),bo=encodeURIComponent(`Hello Dr. Namdar,\n\nI would like to order the two-book set.\n\nCountry: ${name.of(c)}\nThe set: ${eur(shop.price)}\nShipping: ${eur(r[0])}\nTotal: ${eur(shop.price+r[0])}\n\nFull name:\nDelivery address:\nPhone for the delivery:\n\nThank you!`);
+ const box='mailto:na.zooarch@gmail.com?subject='+su+'&body='+bo;
+ msg.innerHTML='Your order email is ready. Add your name and address and send it. If no email opened, <a href="'+box+'">open it here</a> or write to na.zooarch@gmail.com.';
+ if(matchMedia('(pointer:coarse)').matches)location.href=box;else window.open('https://mail.google.com/mail/?view=cm&fs=1&to=na.zooarch@gmail.com&su='+su+'&body='+bo,'_blank','noopener')});
 document.querySelectorAll('.zoom').forEach(z=>z.onclick=()=>{open('');const m=z.firstElementChild.cloneNode();dlg.prepend(m)});
 }
 </script>
