@@ -9,5 +9,5 @@ const ask=()=>{if(box)return;box=document.createElement('div');box.className='ck
  box.addEventListener('click',e=>{const v=e.target.dataset?.v;if(!v)return;const had=!!window.gtag;set(v);box.remove();box=null;if(v==='yes')load();else{wipe();if(had)location.reload()}});document.body.append(box)};
 const c=get();if(c==='yes')load();else if(c!=='no')ask();
 document.addEventListener('click',e=>{if(e.target.closest?.('[data-cookies]'))ask()});
-// back from the e-mail form: say thank you
-if(new URLSearchParams(location.search).has('joined')){const u=document.querySelector('.upd');if(u){u.classList.add('ok');const go=()=>u.scrollIntoView({block:'center'});addEventListener('load',()=>setTimeout(go,400));history.replaceState(null,'',location.pathname+'#updates')}}}
+// on a phone the sign-up button opens the mail app straight away; on a computer it opens a Gmail draft
+if(matchMedia('(pointer:coarse)').matches)for(const a of document.querySelectorAll('.upd .go')){const u=new URL(a.href),g=k=>encodeURIComponent(u.searchParams.get(k)||'');a.href=`mailto:${u.searchParams.get('to')}?subject=${g('su')}&body=${g('body')}`;a.removeAttribute('target')}}
